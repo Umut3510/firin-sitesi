@@ -1,8 +1,7 @@
 from flask import Flask, render_template, request
 from datetime import datetime
 from urllib.parse import quote
-import csv
-import os
+import sqlite3
 
 app = Flask(__name__)
 
@@ -24,13 +23,53 @@ urunler = [
     {"ad": "Ekmek", "fiyat": None, "kategori": "firin"},
 ]
 
+VERITABANI = "firin.db"
+
+
+def veritabani_baglan():
+    baglanti = sqlite3.connect(VERITABANI)
+    baglanti.row_factory = sqlite3.Row
+    return baglanti
+
+
+def veritabani_kur():
+    baglanti = veritabani_baglan()
+    baglanti.execute("""
+        CREATE TABLE IF NOT EXISTS siparisler (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            zaman TEXT NOT NULL,
+            ad TEXT NOT NULL,
+            telefon TEXT NOT NULL,
+            urun TEXT NOT NULL,
+            kisi INTEGER NOT NULL,
+            teslim_tarihi TEXT NOT NULL,
+            notu TEXT,
+            durum TEXT NOT NULL DEFAULT 'yeni'
+        )
+    """)
+    baglanti.commit()
+    baglanti.close()
+
+
 def siparisi_kaydet(siparis):
-    dosya_var_mi = os.path.exists("siparisler.csv")
-    with open("siparisler.csv", "a", newline="", encoding="utf-8-sig") as dosya:
-        yazici = csv.DictWriter(dosya, fieldnames=list(siparis.keys()))
-        if not dosya_var_mi:
-            yazici.writeheader()
-        yazici.writerow(siparis)
+    baglanti = veritabani_baglan()
+    baglanti.execute(
+        """
+        INSERT INTO siparisler (zaman, ad, telefon, urun, kisi, teslim_tarihi, notu)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            siparis["zaman"],
+            siparis["ad"],
+            siparis["telefon"],
+            siparis["urun"],
+            siparis["kisi"],
+            siparis["teslim_tarihi"],
+            siparis["not"],
+        ),
+    )
+    baglanti.commit()
+    baglanti.close()
 
 @app.route("/")
 def anasayfa():
@@ -47,12 +86,13 @@ def siparis():
         yil, ay, gun = request.form["tarih"].split("-")
 
         yeni_siparis = {
-            "zaman": datetime.now().strftime("%d.%m.%Y %H:%M"),
+            "zaman": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "ad": request.form["ad"],
             "telefon": request.form["telefon"],
             "urun": request.form["urun"],
             "kisi": request.form["kisi"],
             "tarih": f"{gun}.{ay}.{yil}",
+            "teslim_tarihi": request.form["tarih"],
             "not": request.form.get("not", ""),
         }
         siparisi_kaydet(yeni_siparis)
@@ -74,4 +114,5 @@ def siparis():
 
     return render_template("siparis.html", kategori_adlari=kategori_adlari)
 
+veritabani_kur()
 app.run(debug=True)
