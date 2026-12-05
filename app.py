@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from datetime import datetime
+from datetime import datetime, date
 from urllib.parse import quote
 import sqlite3
 
@@ -131,7 +131,12 @@ def iletisim():
 
 @app.route("/siparis", methods=["GET", "POST"])
 def siparis():
+    bugun = date.today().isoformat()
+
+
     if request.method == "POST":
+        if request.form["tarih"] < bugun:
+            return render_template("siparis.html", bugun=bugun, hata="Geçmiş bir tarih seçilemez. Lütfen bugün ya da sonrası için bir tarih seçin.")
         yil, ay, gun = request.form["tarih"].split("-")
 
         yeni_siparis = {
@@ -161,7 +166,7 @@ def siparis():
 
         return render_template("tesekkur.html", siparis=yeni_siparis, whatsapp_linki=whatsapp_linki)
 
-    return render_template("siparis.html", kategori_adlari=kategori_adlari)
+    return render_template("siparis.html", bugun=bugun)
 
 
 @app.route("/siparisler")
