@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    font-family:Arial, sans-serif;
+    background: #fffdf8;
+    color: #2a1a12;
+}
+
+.ust {
+    background: #3a2418;
+    color:white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.ust h1 {
+    margin: 0;
+    font-size: 42px;
+    color: #f4b740;
+}
+
+.içerik {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30 px 20px;
+}
+
+.urunler {
+    display: grid;
+    grid-template-colomns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.kart {
+    background: #fbe3bf;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.kart h3 {
+    margin: 0 0 8px;
+}
+
+.fiyat {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+    color: #e2453c;
+}
+
+.yok {
+    font-size: 15px;
+    font-weight: normal;
+    color: #6e5a4e;
+}
