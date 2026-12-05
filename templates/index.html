@@ -15,11 +15,16 @@
 
     <main class="içerik">
         <h2>Ürünlerimiz</h2>
+        <div class="sekmeler">
+            <button class="sekme aktif" data-kategori="hepsi">Hepsi</button>
+            {% for kod, ad in kategori_adlari.items() %}
+                <button class="sekme" data-kategori="{{ kod }}">{{ ad }}</button>
+            {% endfor %}
+        </div>
         <div class="urunler">
             {% for urun in urunler %}
-                <div class="kart">
+                <div class="kart" data-kategori="{{ urun.kategori }}">
                     <h3>{{ urun.ad }}</h3>
-                    <small>{{ kategori_adlari[urun.kategori] }}</small>
                 {% if urun.fiyat %}
                     <p class="fiyat">{{ urun.fiyat }} TL</p>
                 {% else %}
@@ -27,6 +32,7 @@
                 {% endif %}
             </div>
         {% endfor %}
-        </div>    
+        </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script        
 </body>
 </html>
