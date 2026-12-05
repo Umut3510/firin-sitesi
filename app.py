@@ -17,7 +17,7 @@ kategori_adlari = {
 
 # ÖRNEK VERİ: Abiden gerçek ürünler ve fiyatlar gelince güncellenecek.
 # Kesin olanlar: Poğaça 40 TL, Çay 20 TL
-urunler = [
+BASLANGIC_URUNLERI = [
     {"ad": "Poğaça", "fiyat": 40, "kategori": "firin"},
     {"ad": "Çay", "fiyat": 20, "kategori": "icecek"},
     {"ad": "Simit", "fiyat": 25, "kategori": "firin"},
@@ -42,6 +42,7 @@ def veritabani_baglan():
 
 def veritabani_kur():
     baglanti = veritabani_baglan()
+
     baglanti.execute("""
         CREATE TABLE IF NOT EXISTS siparisler (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,6 +56,25 @@ def veritabani_kur():
             durum TEXT NOT NULL DEFAULT 'yeni'
         )
     """)
+
+    baglanti.execute("""
+        CREATE TABLE IF NOT EXISTS urunler (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ad TEXT NOT NULL,
+            fiyat INTEGER,
+            kategori TEXT NOT NULL,
+            aktif INTEGER NOT NULL DEFAULT 1
+        )
+    """)
+
+    urun_sayisi = baglanti.execute("SELECT COUNT(*) FROM urunler").fetchone()[0]
+    if urun_sayisi == 0:
+        for urun in BASLANGIC_URUNLERI:
+            baglanti.execute(
+                "INSERT INTO urunler (ad, fiyat, kategori) VALUES (?, ?, ?)",
+                (urun["ad"], urun["fiyat"], urun["kategori"]),
+            )
+
     baglanti.commit()
     baglanti.close()
 
@@ -88,12 +108,20 @@ def siparisleri_getir():
     baglanti.close()
     return siparisler
 
+def urunleri_getir():
+    baglanti = veritabani_baglan()
+    urunler = baglanti.execute(
+        "SELECT * FROM urunler WHERE aktif = 1 ORDER BY id"
+    ).fetchall()
+    baglanti.close()
+    return urunler
+
 
 # ---------- SAYFALAR ----------
 
 @app.route("/")
 def anasayfa():
-    return render_template("index.html", urunler=urunler, kategori_adlari=kategori_adlari)
+    return render_template("index.html", urunler=urunleri_getir(), kategori_adlari=kategori_adlari)
 
 
 @app.route("/iletisim")
