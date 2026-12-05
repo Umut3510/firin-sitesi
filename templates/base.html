@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google" content="notranslate">
+    <title>{% block baslik %}Yıldız Unlu Mamülleri{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="menu">
+        <a class="logo" href="/">★ Yıldız <span>Unlu Mamülleri</span></a>
+        <div class="menu-linkler">
+            <a href="/#urunler">Ürünler</a>
+            <a href="/iletisim">İletişim</a>
+        </div>
+        <a class="buton" href="https://wa.me/905445305598">Sipariş ver</a>
+    </nav>
+
+    {% block icerik %}{% endblock %}
+
+    <footer class="alt">
+        <p><strong>Yıldız Unlu Mamülleri</strong> · Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir</p>
+        <p>7 gün 24 saat açık · 0544 530 55 98</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

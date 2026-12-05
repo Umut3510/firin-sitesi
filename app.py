@@ -18,8 +18,6 @@ urunler = [
     {"ad": "Yaş pasta", "fiyat": None, "kategori": "tatli"},
     {"ad": "Kurabiye", "fiyat": None, "kategori": "tatli"},
     {"ad": "Ekmek", "fiyat": None, "kategori": "firin"},
-
-
 ]
 
 @app.route("/")
@@ -28,6 +26,6 @@ def anasayfa():
 
 @app.route("/iletisim")
 def iletisim():
-    return "<h1>İletişim</h1><p>Mevlana Mah. 1722. Sk. 25/A Bornova / İzmir</p>"
+    return render_template("iletisim.html")
 
 app.run(debug=True)

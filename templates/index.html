@@ -1,19 +1,17 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Yıldız Unlu Mamülleri</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <meta name="google" content="notranslate">
-</head>
-<body>
-    <header class="ust">
-        <h1>Yıldız Unlu Mamülleri</h1>
-        <p>7 gün 24 saat açığız!</p>
+{% extends "base.html" %}
+
+{% block icerik %}
+    <header class="karsilama">
+        <span class="acik"><span class="nokta"></span>Şu an açık · 7 gün 24 saat</span>
+        <h1>Bornova'nın <em>hiç sönmeyen</em> fırını</h1>
+        <p class="giris">Sabahın erken saatinde sıcak simit, gece yarısı taze poğaça. Mevlana Mahallesi'nde her gün, her saat fırından yeni çıkmış lezzetler.</p>
+        <div class="butonlar">
+            <a class="buton" href="#urunler">Ürünleri gör</a>
+            <a class="buton cizgili" href="https://wa.me/905445305598">Pasta siparişi ver</a>
+        </div>
     </header>
 
-    <main class="içerik">
+    <main class="icerik" id="urunler">
         <h2>Ürünlerimiz</h2>
         <div class="sekmeler">
             <button class="sekme aktif" data-kategori="hepsi">Hepsi</button>
@@ -25,14 +23,13 @@
             {% for urun in urunler %}
                 <div class="kart" data-kategori="{{ urun.kategori }}">
                     <h3>{{ urun.ad }}</h3>
-                {% if urun.fiyat %}
-                    <p class="fiyat">{{ urun.fiyat }} TL</p>
-                {% else %}
-                    <p class="fiyat yok">Fiyat dükkanda</p>
-                {% endif %}
-            </div>
-        {% endfor %}
+                    {% if urun.fiyat %}
+                        <p class="fiyat">{{ urun.fiyat }} TL</p>
+                    {% else %}
+                        <p class="fiyat yok">Fiyat dükkânda</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
         </div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script        
-</body>
-</html>
+    </main>
+{% endblock %}
