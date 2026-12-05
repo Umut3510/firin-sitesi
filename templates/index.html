@@ -19,6 +19,7 @@
             {% for urun in urunler %}
                 <div class="kart">
                     <h3>{{ urun.ad }}</h3>
+                    <small>{{ kategori_adlari[urun.kategori] }}</small>
                 {% if urun.fiyat %}
                     <p class="fiyat">{{ urun.fiyat }} TL</p>
                 {% else %}
