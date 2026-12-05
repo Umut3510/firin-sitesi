@@ -5,6 +5,9 @@ import sqlite3
 
 app = Flask(__name__)
 
+# WhatsApp numarası: ülke kodu (90) ile, başında 0 ve + olmadan
+WHATSAPP_NUMARASI = "905363848327"
+
 kategori_adlari = {
     "firin": "Fırından",
     "borek": "Börek",
@@ -12,6 +15,8 @@ kategori_adlari = {
     "icecek": "İçecek",
 }
 
+# ÖRNEK VERİ: Abiden gerçek ürünler ve fiyatlar gelince güncellenecek.
+# Kesin olanlar: Poğaça 40 TL, Çay 20 TL
 urunler = [
     {"ad": "Poğaça", "fiyat": 40, "kategori": "firin"},
     {"ad": "Çay", "fiyat": 20, "kategori": "icecek"},
@@ -22,6 +27,9 @@ urunler = [
     {"ad": "Kurabiye", "fiyat": None, "kategori": "tatli"},
     {"ad": "Ekmek", "fiyat": None, "kategori": "firin"},
 ]
+
+
+# ---------- VERİTABANI ----------
 
 VERITABANI = "firin.db"
 
@@ -71,9 +79,22 @@ def siparisi_kaydet(siparis):
     baglanti.commit()
     baglanti.close()
 
+
+def siparisleri_getir():
+    baglanti = veritabani_baglan()
+    siparisler = baglanti.execute(
+        "SELECT * FROM siparisler ORDER BY id DESC"
+    ).fetchall()
+    baglanti.close()
+    return siparisler
+
+
+# ---------- SAYFALAR ----------
+
 @app.route("/")
 def anasayfa():
     return render_template("index.html", urunler=urunler, kategori_adlari=kategori_adlari)
+
 
 @app.route("/iletisim")
 def iletisim():
@@ -108,11 +129,19 @@ def siparis():
         if yeni_siparis["not"]:
             mesaj += f"\nNot: {yeni_siparis['not']}"
 
-        whatsapp_linki = "https://wa.me/905363848327?text=" + quote(mesaj)
+        whatsapp_linki = f"https://wa.me/{WHATSAPP_NUMARASI}?text=" + quote(mesaj)
 
         return render_template("tesekkur.html", siparis=yeni_siparis, whatsapp_linki=whatsapp_linki)
 
     return render_template("siparis.html", kategori_adlari=kategori_adlari)
+
+
+@app.route("/siparisler")
+def siparis_listesi():
+    return render_template("siparisler.html", siparisler=siparisleri_getir())
+
+
+# ---------- BAŞLAT ----------
 
 veritabani_kur()
 app.run(debug=True)

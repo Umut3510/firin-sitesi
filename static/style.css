@@ -273,6 +273,32 @@ html {
     padding: 14px;
 }
 
+/* ---------- SİPARİŞ TABLOSU ---------- */
+
+.tablo {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 15px;
+    background: white;
+}
+
+.tablo th,
+.tablo td {
+    padding: 10px;
+    border-bottom: 1px solid #e0cfb5;
+    text-align: left;
+}
+
+.tablo th {
+    background: #3a2418;
+    color: white;
+}
+
+.tablo tbody tr:hover {
+    background: #fff4e2;
+}
+
 /* ---------- TELEFON ---------- */
 
 @media (max-width: 600px) {

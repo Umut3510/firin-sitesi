@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block baslik %}Siparişler | Yıldız Unlu Mamülleri{% endblock %}
+
+{% block icerik %}
+    <main class="icerik">
+        <h1>Gelen siparişler</h1>
+        <p>Toplam {{ siparisler|length }} sipariş</p>
+
+        {% if siparisler %}
+            <table class="tablo">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Sipariş zamanı</th>
+                        <th>Ad</th>
+                        <th>Telefon</th>
+                        <th>Sipariş</th>
+                        <th>Kişi</th>
+                        <th>Teslim</th>
+                        <th>Not</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in siparisler %}
+                        <tr>
+                            <td>{{ s.id }}</td>
+                            <td>{{ s.zaman }}</td>
+                            <td>{{ s.ad }}</td>
+                            <td>{{ s.telefon }}</td>
+                            <td>{{ s.urun }}</td>
+                            <td>{{ s.kisi }}</td>
+                            <td>{{ s.teslim_tarihi[8:10] }}.{{ s.teslim_tarihi[5:7] }}.{{ s.teslim_tarihi[0:4] }}</td>
+                            <td>{{ s.notu }}</td>
+                            <td>{{ s.durum }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Henüz sipariş yok.</p>
+        {% endif %}
+    </main>
+{% endblock %}
