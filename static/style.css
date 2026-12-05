@@ -284,6 +284,14 @@ html {
 
 /* ---------- SİPARİŞ TABLOSU ---------- */
 
+.panel-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .tablo {
     width: 100%;
     border-collapse: collapse;

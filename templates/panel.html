@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 
-{% block baslik %}Siparişler | Yıldız Unlu Mamülleri{% endblock %}
+{% block baslik %}Yönetim Paneli | Yıldız Unlu Mamülleri{% endblock %}
 
 {% block icerik %}
     <main class="icerik">
-        <h1>Gelen siparişler</h1>
+        <div class="panel-ust">
+            <h1>Gelen siparişler</h1>
+            <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
+        </div>
         <p>Toplam {{ siparisler|length }} sipariş</p>
 
         {% if siparisler %}

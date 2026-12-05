@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block baslik %}Yönetici girişi | Yıldız Unlu Mamülleri{% endblock %}
+
+{% block icerik %}
+    <main class="icerik">
+        <h1>Yönetici girişi</h1>
+
+        {% if hata %}
+            <p class="hata">{{ hata }}</p>
+        {% endif %}
+
+        <form class="form" method="post">
+            <label>Şifre
+                <input type="password" name="sifre" required autofocus>
+            </label>
+            <button class="buton" type="submit">Giriş yap</button>
+        </form>
+    </main>
+{% endblock %}

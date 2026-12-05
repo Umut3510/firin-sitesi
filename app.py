@@ -8,6 +8,8 @@ app = Flask(__name__)
 
 # YENİ: Oturum bilgilerini imzalamak için gizli anahtar
 app.secret_key = os.environ.get("GIZLI_ANAHTAR", "gelistirme-icin-gecici-anahtar")
+# Yönetim paneli şifresi: Gerçek şifre bilgisayar/sunucu ayarlarında durur, ASLA koda yazılmaz.
+PANEL_SIFRESI = os.environ.get("PANEL_SIFRESI", "deneme123")
 
 # WhatsApp numarası: ülke kodu (90) ile, başında 0 ve + olmadan
 WHATSAPP_NUMARASI = "905363848327"
@@ -40,6 +42,8 @@ def tarih_turkce(iso_tarih):
     yil, ay, gun = iso_tarih.split("-")
     return f"{gun}.{ay}.{yil}"
 
+def yonetici_mi():
+    return session.get("yonetici") is True
 
 # ---------- VERİTABANI ----------
 
@@ -216,9 +220,30 @@ def tesekkur():
     return render_template("tesekkur.html", siparis=gosterilecek, whatsapp_linki=whatsapp_linki)
 
 
-@app.route("/siparisler")
-def siparis_listesi():
-    return render_template("siparisler.html", siparisler=siparisleri_getir())
+# ---------- YÖNETİM PANELİ ----------
+
+@app.route("/giris", methods=["GET", "POST"])
+def giris():
+    if request.method == "POST":
+        if request.form["sifre"] == PANEL_SIFRESI:
+            session["yonetici"] = True
+            return redirect(url_for("panel"))
+        return render_template("giris.html", hata="Şifre yanlış.")
+
+    return render_template("giris.html")
+
+
+@app.route("/cikis")
+def cikis():
+    session.pop("yonetici", None)
+    return redirect(url_for("anasayfa"))
+
+
+@app.route("/panel")
+def panel():
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+    return render_template("panel.html", siparisler=siparisleri_getir())
 
 
 # ---------- BAŞLAT ----------
