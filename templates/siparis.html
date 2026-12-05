@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block baslik %}Sipariş | Yıldız Unlu Mamülleri{% endblock %}
+
+{% block icerik %}
+    <main class="icerik">
+        <h1>Pasta ve toplu sipariş</h1>
+        <p>Formu doldurun, siparişinizi hazırlayalım. Siparişiniz dükkânımız onay verdiğinde kesinleşir.</p>
+
+        <form class="form" method="post">
+            <label>Adınız
+                <input type="text" name="ad" required>
+            </label>
+
+            <label>Telefon
+                <input type="tel" name="telefon" placeholder="05xx xxx xx xx" required>
+            </label>
+
+            <label>Ne sipariş etmek istersiniz?
+                <select name="urun" required>
+                    <option value="">Seçiniz</option>
+                    <option>Doğum günü pastası</option>
+                    <option>Tepsi börek</option>
+                    <option>Toplu poğaça / simit</option>
+                    <option>Kurabiye kutusu</option>
+                    <option>Diğer</option>
+                </select>
+            </label>
+
+            <label>Kaç kişilik?
+                <input type="number" name="kisi" min="1" required>
+            </label>
+
+            <label>Teslim tarihi
+                <input type="date" name="tarih" required>
+            </label>
+
+            <label>Notunuz (isteğe bağlı)
+                <textarea name="not" placeholder="Örn. Pastanın üzerine 'İyi ki doğdun Elif' yazılsın"></textarea>
+            </label>
+
+            <button class="buton" type="submit">Siparişi gönder</button>
+        </form>
+    </main>
+{% endblock %}

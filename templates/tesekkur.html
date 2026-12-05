@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block baslik %}Teşekkürler | Yıldız Unlu Mamülleri{% endblock %}
+
+{% block icerik %}
+    <main class="icerik">
+        <h1>Teşekkürler, {{ siparis.ad }}!</h1>
+        <p>Siparişinizi aldık. Kısa süre içinde sizi arayarak onaylayacağız.</p>
+
+        <div class="kart">
+            <h3>Sipariş özeti</h3>
+            <p><strong>Sipariş:</strong> {{ siparis.urun }}</p>
+            <p><strong>Kişi sayısı:</strong> {{ siparis.kisi }}</p>
+            <p><strong>Teslim tarihi:</strong> {{ siparis.tarih }}</p>
+            {% if siparis.not %}
+                <p><strong>Not:</strong> {{ siparis.not }}</p>
+            {% endif %}
+        </div>
+
+        <p><a href="/">Ana sayfaya dön</a></p>
+    </main>
+{% endblock %}
