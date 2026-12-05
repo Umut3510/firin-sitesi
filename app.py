@@ -20,6 +20,14 @@ kategori_adlari = {
     "tatli": "Tatlı",
     "icecek": "İçecek",
 }
+# Sipariş durumları: soldaki kod veritabanında, sağdaki yazı ekranda
+DURUMLAR = {
+    "yeni": "Yeni",
+    "hazirlaniyor": "Hazırlanıyor",
+    "hazir": "Hazır",
+    "teslim": "Teslim edildi",
+    "iptal": "İptal",
+}
 
 # Veritabanı ilk kurulduğunda eklenecek ürünler.
 # DİKKAT: Ürünler veritabanına eklendikten sonra bu listeyi değiştirmek siteyi DEĞİŞTİRMEZ.
@@ -146,6 +154,15 @@ def urunleri_getir():
     baglanti.close()
     return urunler
 
+def siparis_durumu_degistir(siparis_id, yeni_durum):
+    baglanti = veritabani_baglan()
+    baglanti.execute(
+        "UPDATE siparisler SET durum = ? WHERE id = ?",
+        (yeni_durum, siparis_id),
+    )
+    baglanti.commit()
+    baglanti.close()
+
 
 # ---------- SAYFALAR ----------
 
@@ -243,8 +260,18 @@ def cikis():
 def panel():
     if not yonetici_mi():
         return redirect(url_for("giris"))
-    return render_template("panel.html", siparisler=siparisleri_getir())
+    return render_template("panel.html", siparisler=siparisleri_getir(), durumlar=DURUMLAR)
 
+@app.route("/panel/siparis/<int:siparis_id>/durum", methods=["POST"])
+def durum_degistir(siparis_id):
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+
+    yeni_durum = request.form["durum"]
+    if yeni_durum in DURUMLAR:
+        siparis_durumu_degistir(siparis_id, yeni_durum)
+
+    return redirect(url_for("panel"))
 
 # ---------- BAŞLAT ----------
 

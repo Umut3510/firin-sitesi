@@ -36,7 +36,15 @@
                             <td>{{ s.kisi }}</td>
                             <td>{{ s.teslim_tarihi[8:10] }}.{{ s.teslim_tarihi[5:7] }}.{{ s.teslim_tarihi[0:4] }}</td>
                             <td>{{ s.notu }}</td>
-                            <td>{{ s.durum }}</td>
+                                                        <td>
+                                <form class="durum-form" method="post" action="{{ url_for('durum_degistir', siparis_id=s.id) }}">
+                                    <select name="durum" class="durum durum-{{ s.durum }}" onchange="this.form.submit()">
+                                        {% for kod, ad in durumlar.items() %}
+                                            <option value="{{ kod }}" {% if kod == s.durum %}selected{% endif %}>{{ ad }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </form>
+                            </td>
                         </tr>
                     {% endfor %}
                 </tbody>

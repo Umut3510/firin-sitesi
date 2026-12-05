@@ -316,6 +316,26 @@ html {
     background: #fff4e2;
 }
 
+.durum-form {
+    margin: 0;
+}
+
+.durum {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.durum-yeni         { background: #e2453c; color: white; }
+.durum-hazirlaniyor { background: #f4b740; color: #3a2418; }
+.durum-hazir        { background: #4be37a; color: #0f3b23; }
+.durum-teslim       { background: #e0e0e0; color: #555; }
+.durum-iptal        { background: #f0f0f0; color: #999; text-decoration: line-through; }
+
 /* ---------- TELEFON ---------- */
 
 @media (max-width: 600px) {
