@@ -6,6 +6,12 @@
     <main class="icerik">
         <div class="panel-ust">
             <h1>Gelen siparişler</h1>
+            <div class="butonlar">
+                <a class="buton cizgili koyu" href="{{ url_for('panel_urunler') }}">Ürünler ve fiyatlar</a>
+                <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
+            </div>
+        </div>
+            <h1>Gelen siparişler</h1>
             <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
         </div>
         <p>Toplam {{ siparisler|length }} sipariş</p>

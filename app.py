@@ -53,6 +53,14 @@ def tarih_turkce(iso_tarih):
 def yonetici_mi():
     return session.get("yonetici") is True
 
+def fiyati_oku(yazi):
+    yazi = yazi.strip()
+    if yazi == "":
+        return None
+    if yazi.isdigit():
+        return int(yazi)
+    return "hatali"
+
 # ---------- VERİTABANI ----------
 
 VERITABANI = "firin.db"
@@ -159,6 +167,32 @@ def siparis_durumu_degistir(siparis_id, yeni_durum):
     baglanti.execute(
         "UPDATE siparisler SET durum = ? WHERE id = ?",
         (yeni_durum, siparis_id),
+    )
+    baglanti.commit()
+    baglanti.close()
+
+def tum_urunleri_getir():
+    baglanti = veritabani_baglan()
+    urunler = baglanti.execute("SELECT * FROM urunler ORDER BY id").fetchall()
+    baglanti.close()
+    return urunler
+
+
+def urun_guncelle(urun_id, fiyat, aktif):
+    baglanti = veritabani_baglan()
+    baglanti.execute(
+        "UPDATE urunler SET fiyat = ?, aktif = ? WHERE id = ?",
+        (fiyat, aktif, urun_id),
+    )
+    baglanti.commit()
+    baglanti.close()
+
+
+def urun_ekle(ad, fiyat, kategori):
+    baglanti = veritabani_baglan()
+    baglanti.execute(
+        "INSERT INTO urunler (ad, fiyat, kategori) VALUES (?, ?, ?)",
+        (ad, fiyat, kategori),
     )
     baglanti.commit()
     baglanti.close()
@@ -272,6 +306,52 @@ def durum_degistir(siparis_id):
         siparis_durumu_degistir(siparis_id, yeni_durum)
 
     return redirect(url_for("panel"))
+
+@app.route("/panel/urunler")
+def panel_urunler():
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+    mesaj = session.pop("panel_mesaj", None)
+    return render_template(
+        "panel_urunler.html",
+        urunler=tum_urunleri_getir(),
+        kategori_adlari=kategori_adlari,
+        mesaj=mesaj,
+    )
+
+
+@app.route("/panel/urun/<int:urun_id>", methods=["POST"])
+def urun_kaydet(urun_id):
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+
+    fiyat = fiyati_oku(request.form["fiyat"])
+    if fiyat == "hatali":
+        session["panel_mesaj"] = "Fiyat sadece rakamlardan oluşmalı. Değişiklik kaydedilmedi."
+        return redirect(url_for("panel_urunler"))
+
+    aktif = 1 if "aktif" in request.form else 0
+    urun_guncelle(urun_id, fiyat, aktif)
+    session["panel_mesaj"] = "Ürün güncellendi."
+    return redirect(url_for("panel_urunler"))
+
+
+@app.route("/panel/urun/yeni", methods=["POST"])
+def yeni_urun():
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+
+    ad = request.form["ad"].strip()
+    kategori = request.form["kategori"]
+    fiyat = fiyati_oku(request.form["fiyat"])
+
+    if ad == "" or kategori not in kategori_adlari or fiyat == "hatali":
+        session["panel_mesaj"] = "Ürün eklenemedi. Adı, kategoriyi ve fiyatı kontrol edin."
+        return redirect(url_for("panel_urunler"))
+
+    urun_ekle(ad, fiyat, kategori)
+    session["panel_mesaj"] = f"{ad} eklendi."
+    return redirect(url_for("panel_urunler"))
 
 # ---------- BAŞLAT ----------
 

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block baslik %}Ürünler | Yönetim paneli{% endblock %}
+
+{% block icerik %}
+    <main class="icerik">
+        <div class="panel-ust">
+            <h1>Ürünler ve fiyatlar</h1>
+            <div class="butonlar">
+                <a class="buton cizgili koyu" href="{{ url_for('panel') }}">Siparişler</a>
+                <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
+            </div>
+        </div>
+
+        {% if mesaj %}
+            <p class="bilgi">{{ mesaj }}</p>
+        {% endif %}
+
+        <p>Fiyatı bilinmeyen ürünlerde kutuyu boş bırakın, sitede "Fiyat dükkânda" yazar. Satılmayan ürünlerin "Sitede görünsün" işaretini kaldırın.</p>
+
+        <table class="tablo">
+            <thead>
+                <tr>
+                    <th>Ürün</th>
+                    <th>Kategori</th>
+                    <th>Fiyat (TL)</th>
+                    <th>Sitede görünsün</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in urunler %}
+                    <tr class="{% if not u.aktif %}gizli-urun{% endif %}">
+                        <form method="post" action="{{ url_for('urun_kaydet', urun_id=u.id) }}">
+                            <td>{{ u.ad }}</td>
+                            <td>{{ kategori_adlari[u.kategori] }}</td>
+                            <td><input class="fiyat-kutusu" type="text" inputmode="numeric" name="fiyat" value="{{ u.fiyat if u.fiyat is not none else '' }}"></td>
+                            <td><input type="checkbox" name="aktif" {% if u.aktif %}checked{% endif %}></td>
+                            <td><button class="buton kucuk" type="submit">Kaydet</button></td>
+                        </form>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Yeni ürün ekle</h2>
+        <form class="form" method="post" action="{{ url_for('yeni_urun') }}">
+            <label>Ürün adı
+                <input type="text" name="ad" required>
+            </label>
+            <label>Kategori
+                <select name="kategori" required>
+                    {% for kod, ad in kategori_adlari.items() %}
+                        <option value="{{ kod }}">{{ ad }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Fiyat (TL, bilinmiyorsa boş bırakın)
+                <input type="text" inputmode="numeric" name="fiyat">
+            </label>
+            <button class="buton" type="submit">Ürünü ekle</button>
+        </form>
+    </main>
+{% endblock %}
