@@ -46,7 +46,7 @@
 
         <h2>Yeni ürün ekle</h2>
         <form class="form" method="post" action="{{ url_for('yeni_urun') }}">
-            <input type="gidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label>Ürün adı
                 <input type="text" name="ad" required>
             </label>
