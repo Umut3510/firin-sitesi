@@ -5,6 +5,7 @@ import sqlite3
 import os  # YENİ
 import hmac
 from flask_wtf.csrf import CSRFProtect
+import time
 
 app = Flask(__name__)
 
@@ -73,6 +74,27 @@ def tarih_turkce(iso_tarih):
 
 def yonetici_mi():
     return session.get("yonetici") is True
+
+# ---------- GİRİŞ DENEME SINIRI ----------
+
+DENEME_SINIRI = 5            # bu kadar yanlış denemeden sonra engelle
+BEKLEME_SURESI = 15 * 60     # 15 dakika (saniye cinsinden)
+basarisiz_girisler = {}      # her IP adresi için yanlış deneme zamanları
+
+
+def ziyaretci_ip():
+    return request.headers.get("X-Real-IP", request.remote_addr)
+
+
+def girisi_engelli_mi(ip):
+    simdi = time.time()
+    son_denemeler = [t for t in basarisiz_girisler.get(ip, []) if simdi - t < BEKLEME_SURESI]
+    basarisiz_girisler[ip] = son_denemeler
+    return len(son_denemeler) >= DENEME_SINIRI
+
+
+def basarisiz_giris_kaydet(ip):
+    basarisiz_girisler.setdefault(ip, []).append(time.time())
 
 def fiyati_oku(yazi):
     yazi = yazi.strip()
@@ -299,9 +321,17 @@ def tesekkur():
 @app.route("/giris", methods=["GET", "POST"])
 def giris():
     if request.method == "POST":
-        if hmac.compare_digest(request.form["sifre"], PANEL_SIFRESI):
+        ip = ziyaretci_ip()
+
+        if girisi_engelli_mi(ip):
+            return render_template("giris.html", hata="Çok fazla yanlış deneme yapıldı. Lütfen 15 dakika sonra tekrar deneyin.")
+
+        if hmac.compare_digest(request.form["sifre"].encode("utf-8"), PANEL_SIFRESI.encode("utf-8")):
+            basarisiz_girisler.pop(ip, None)
             session["yonetici"] = True
             return redirect(url_for("panel"))
+
+        basarisiz_giris_kaydet(ip)
         return render_template("giris.html", hata="Şifre yanlış.")
 
     return render_template("giris.html")
