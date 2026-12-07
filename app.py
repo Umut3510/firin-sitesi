@@ -56,9 +56,9 @@ DURUMLAR = {
 BASLANGIC_URUNLERI = [
     {"ad": "Poğaça", "fiyat": 40, "kategori": "firin"},
     {"ad": "Çay", "fiyat": 20, "kategori": "icecek"},
-    {"ad": "Simit", "fiyat": 25, "kategori": "firin"},
-    {"ad": "Açma", "fiyat": 30, "kategori": "firin"},
-    {"ad": "Börek", "fiyat": 60, "kategori": "borek"},
+    {"ad": "Simit", "fiyat": None, "kategori": "firin"},
+    {"ad": "Açma", "fiyat": None, "kategori": "firin"},
+    {"ad": "Börek", "fiyat": None, "kategori": "borek"},
     {"ad": "Yaş pasta", "fiyat": None, "kategori": "tatli"},
     {"ad": "Kurabiye", "fiyat": None, "kategori": "tatli"},
     {"ad": "Ekmek", "fiyat": None, "kategori": "firin"},
