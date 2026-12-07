@@ -1,13 +1,27 @@
+/* ---------- RENKLER ---------- */
+/* Renk değiştirmek istersen SADECE burayı değiştir */
+:root {
+    --zemin: #ffffff;
+    --yazi: #1f1f1f;
+    --soluk: #5c5c5c;
+    --vurgu: #b4441a;
+    --vurgu-koyu: #8a3313;
+    --krem: #faf7f3;
+    --krem-koyu: #f4efe9;
+    --cizgi: #ececec;
+}
+
 body {
     margin: 0;
-    font-family: "Nunito Sans", Arial, sans-serif;
-    background: #fffdf8;
-    color: #2a1a12;
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--zemin);
+    color: var(--yazi);
     -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3 {
-    font-family: "Baloo 2", Arial, sans-serif;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
 }
 
 html {
@@ -26,20 +40,19 @@ html {
     flex-wrap: wrap;
     gap: 16px;
     padding: 12px 20px;
-    background: #3a2418;
-    border-bottom: 3px solid #f4b740;
+    background: var(--zemin);
+    border-bottom: 1px solid var(--cizgi);
 }
 
 .logo {
-    color: white;
+    color: var(--yazi);
     text-decoration: none;
-    font-family: "Baloo 2", Arial, sans-serif;
-    font-weight: 800;
-    font-size: 24px;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 26px;
 }
 
 .logo span {
-    color: #f4b740;
+    color: var(--vurgu);
     font-size: 16px;
 }
 
@@ -49,18 +62,18 @@ html {
 }
 
 .menu-linkler a {
-    color: white;
+    color: var(--yazi);
     text-decoration: none;
     font-weight: bold;
 }
 
 .menu-linkler a:hover {
-    color: #f4b740;
+    color: var(--vurgu);
 }
 
 .buton {
-    background: #f4b740;
-    color: #3a2418;
+    background: var(--vurgu);
+    color: white;
     text-decoration: none;
     font-weight: bold;
     padding: 10px 20px;
@@ -68,14 +81,14 @@ html {
 }
 
 .buton:hover {
-    background: #ffd77a;
+    background: var(--vurgu-koyu);
 }
 
 /* ---------- KARŞILAMA ---------- */
 
 .karsilama {
-    background: #3a2418;
-    color: white;
+    background: var(--zemin);
+    color: var(--yazi);
     padding: 60px 20px;
 }
 
@@ -95,7 +108,7 @@ html {
     object-fit: cover;
     object-position: center 40%;
     border-radius: 24px;
-    border: 3px solid #f4b740;
+    border: 1px solid var(--cizgi);
 }
 
 .karsilama h1 {
@@ -106,12 +119,12 @@ html {
 
 .karsilama em {
     font-style: normal;
-    color: #f4b740;
+    color: var(--vurgu);
 }
 
 .giris {
     font-size: 19px;
-    color: #f1dcc8;
+    color: var(--soluk);
     max-width: 560px;
     margin: 18px auto 30px;
 }
@@ -121,7 +134,8 @@ html {
     align-items: center;
     gap: 10px;
     padding: 6px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--cizgi);
+    background: var(--krem-koyu);
     border-radius: 999px;
     font-weight: bold;
     font-size: 15px;
@@ -131,14 +145,14 @@ html {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #4be37a;
+    background: #2f8f4e;
     animation: nabiz 2s infinite;
 }
 
 @keyframes nabiz {
-    0%   { box-shadow: 0 0 0 0 rgba(75, 227, 122, 0.7); }
-    70%  { box-shadow: 0 0 0 12px rgba(75, 227, 122, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(75, 227, 122, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(47, 143, 78, 0.6); }
+    70%  { box-shadow: 0 0 0 12px rgba(47, 143, 78, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(47, 143, 78, 0); }
 }
 
 .butonlar {
@@ -149,13 +163,13 @@ html {
 
 .buton.cizgili {
     background: transparent;
-    color: white;
-    border: 2px solid #f4b740;
+    color: var(--yazi);
+    border: 2px solid var(--yazi);
 }
 
 .buton.cizgili:hover {
-    background: #f4b740;
-    color: #3a2418;
+    background: var(--yazi);
+    color: white;
 }
 
 /* ---------- ÜRÜNLER ---------- */
@@ -177,19 +191,19 @@ html {
     font-size: 15px;
     font-weight: bold;
     padding: 10px 18px;
-    border: 2px solid #3a2418;
+    border: 2px solid var(--yazi);
     border-radius: 999px;
     background: white;
-    color: #3a2418;
+    color: var(--yazi);
     cursor: pointer;
 }
 
 .sekme:hover {
-    background: #fbe3bf;
+    background: var(--krem-koyu);
 }
 
 .sekme.aktif {
-    background: #3a2418;
+    background: var(--yazi);
     color: white;
 }
 
@@ -200,10 +214,9 @@ html {
 }
 
 .kart {
-    background: #fbe3bf;
+    background: var(--krem-koyu);
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .kart h3 {
@@ -214,13 +227,13 @@ html {
     margin: 0;
     font-size: 22px;
     font-weight: bold;
-    color: #e2453c;
+    color: var(--vurgu);
 }
 
 .yok {
     font-size: 15px;
     font-weight: normal;
-    color: #6e5a4e;
+    color: var(--soluk);
 }
 
 /* ---------- İLETİŞİM ---------- */
@@ -235,8 +248,8 @@ html {
 /* ---------- ALT KISIM ---------- */
 
 .alt {
-    background: #3a2418;
-    color: #f1dcc8;
+    background: var(--yazi);
+    color: #d6d6d6;
     text-align: center;
     padding: 30px 20px;
     margin-top: 40px;
@@ -268,7 +281,7 @@ html {
     font-family: inherit;
     font-size: 16px;
     padding: 12px;
-    border: 2px solid #e0cfb5;
+    border: 2px solid var(--cizgi);
     border-radius: 10px;
     background: white;
 }
@@ -277,7 +290,7 @@ html {
 .form select:focus,
 .form textarea:focus {
     outline: none;
-    border-color: #f4b740;
+    border-color: var(--vurgu);
 }
 
 .form textarea {
@@ -294,7 +307,7 @@ html {
 .hata {
     background: #fdecea;
     color: #b3261e;
-    border-left: 5px solid #e2453c;
+    border-left: 5px solid var(--vurgu);
     padding: 12px 16px;
     border-radius: 8px;
     font-weight: bold;
@@ -321,17 +334,17 @@ html {
 .tablo th,
 .tablo td {
     padding: 10px;
-    border-bottom: 1px solid #e0cfb5;
+    border-bottom: 1px solid var(--cizgi);
     text-align: left;
 }
 
 .tablo th {
-    background: #3a2418;
+    background: var(--yazi);
     color: white;
 }
 
 .tablo tbody tr:hover {
-    background: #fff4e2;
+    background: var(--krem);
 }
 
 .durum-form {
@@ -348,8 +361,8 @@ html {
     cursor: pointer;
 }
 
-.durum-yeni         { background: #e2453c; color: white; }
-.durum-hazirlaniyor { background: #f4b740; color: #3a2418; }
+.durum-yeni         { background: var(--vurgu); color: white; }
+.durum-hazirlaniyor { background: #f4b740; color: var(--yazi); }
 .durum-hazir        { background: #4be37a; color: #0f3b23; }
 .durum-teslim       { background: #e0e0e0; color: #555; }
 .durum-iptal        { background: #f0f0f0; color: #999; text-decoration: line-through; }
@@ -367,7 +380,7 @@ html {
     width: 90px;
     font-size: 16px;
     padding: 8px;
-    border: 2px solid #e0cfb5;
+    border: 2px solid var(--cizgi);
     border-radius: 8px;
 }
 
@@ -379,7 +392,7 @@ html {
 }
 
 .buton.cizgili.koyu {
-    color: #3a2418;
+    color: var(--yazi);
 }
 
 .gizli-urun {
@@ -389,8 +402,8 @@ html {
 /* ---------- GÜVEN ŞERİDİ ---------- */
 
 .guven {
-    background: #f4b740;
-    color: #3a2418;
+    background: var(--krem);
+    color: var(--yazi);
     padding: 22px 20px;
 }
 
@@ -404,7 +417,8 @@ html {
 
 .guven strong {
     display: block;
-    font-family: "Baloo 2", Arial, sans-serif;
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
     font-size: 24px;
     line-height: 1.1;
 }
@@ -423,7 +437,7 @@ html {
 }
 
 .sss details {
-    border-bottom: 1px solid #e0cfb5;
+    border-bottom: 1px solid var(--cizgi);
     padding: 4px 0;
 }
 
@@ -446,7 +460,7 @@ html {
 .sss summary::after {
     content: "+";
     font-size: 26px;
-    color: #e2453c;
+    color: var(--vurgu);
     transition: transform 0.2s;
 }
 
@@ -456,11 +470,11 @@ html {
 
 .sss details p {
     margin: 0 0 16px;
-    color: #6e5a4e;
+    color: var(--soluk);
 }
 
 .sss summary:focus-visible {
-    outline: 3px solid #f4b740;
+    outline: 3px solid var(--vurgu);
     outline-offset: 4px;
     border-radius: 6px;
 }
@@ -488,8 +502,7 @@ html {
         bottom: 0;
         z-index: 20;
         padding: 8px;
-        background: #3a2418;
-        border-top: 2px solid #f4b740;
+        background: var(--yazi);
     }
 
     .telefon-cubugu a {
@@ -510,7 +523,7 @@ html {
     }
 
     .telefon-cubugu .wp {
-        background: #1fa855;
+        background: var(--vurgu);
     }
 
     body {
