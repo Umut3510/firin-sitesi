@@ -3,14 +3,22 @@ from datetime import datetime, date
 from urllib.parse import quote
 import sqlite3
 import os  # YENİ
+import hmac
 
 app = Flask(__name__)
 
 # YENİ: Oturum bilgilerini imzalamak için gizli anahtar
 app.secret_key = os.environ.get("GIZLI_ANAHTAR", "gelistirme-icin-gecici-anahtar")
+# Oturum çerezlerinin güvenlik ayarları
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get("CANLI") == "1"
 # Yönetim paneli şifresi: Gerçek şifre bilgisayar/sunucu ayarlarında durur, ASLA koda yazılmaz.
 PANEL_SIFRESI = os.environ.get("PANEL_SIFRESI", "deneme123")
-
+# Canlı sitede test değerleriyle çalışmayı engelle
+if os.environ.get("CANLI") == "1":
+    if PANEL_SIFRESI == "deneme123" or app.secret_key == "gelistirme-icin-gecici-anahtar":
+        raise RuntimeError("Canlı sitede gerçek PANEL_SIFRESI ve GIZLI_ANAHTAR ayarlanmalı!")
 # İletişim bilgileri: Numara değişirse SADECE burayı değiştir
 WHATSAPP_NUMARASI = "905363848327"       # WhatsApp linkleri için: 90 ile, 0 ve + olmadan
 TELEFON_ARAMA = "+905363848327"          # "Ara" butonu için: + ile
@@ -73,7 +81,8 @@ def fiyati_oku(yazi):
 
 # ---------- VERİTABANI ----------
 
-VERITABANI = "firin.db"
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+VERITABANI = os.path.join(KLASOR, "firin.db")
 
 
 def veritabani_baglan():
@@ -287,7 +296,7 @@ def tesekkur():
 @app.route("/giris", methods=["GET", "POST"])
 def giris():
     if request.method == "POST":
-        if request.form["sifre"] == PANEL_SIFRESI:
+        if hmac.compare_digest(request.form["sifre"], PANEL_SIFRESI):
             session["yonetici"] = True
             return redirect(url_for("panel"))
         return render_template("giris.html", hata="Şifre yanlış.")
@@ -367,4 +376,7 @@ def yeni_urun():
 # ---------- BAŞLAT ----------
 
 veritabani_kur()
-app.run(debug=True)
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
