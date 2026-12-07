@@ -16,15 +16,21 @@
             <a href="/siparis">Sipariş</a>
             <a href="/iletisim">İletişim</a>
         </div>
-        <a class="buton" href="https://wa.me/905363848327">Pasta ve toplu sipariş</a>
+         <a class="buton" href="https://wa.me/{{ whatsapp }}">Sipariş ver</a>
     </nav>
 
     {% block icerik %}{% endblock %}
 
     <footer class="alt">
         <p><strong>Yıldız Unlu Mamülleri</strong> · Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir</p>
-        <p>7 gün 24 saat açık · 0536 384 83 27</p>
+        <p>7 gün 24 saat açık · {{ telefon }}</p>
     </footer>
+    
+    <nav class="telefon-cubugu">
+        <a href="tel:{{ telefon_arama }}">📞<span>Ara</span></a>
+        <a class="wp" href="https://wa.me/{{ whatsapp }}">💬<span>WhatsApp</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Y%C4%B1ld%C4%B1z%20Unlu%20Mam%C3%BClleri%20Bornova&query_place_id=ChIJy0NesNJ8uRQRkOkbK8ogLp0">📍<span>Yol tarifi</span></a>
+    </nav>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

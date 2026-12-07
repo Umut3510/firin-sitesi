@@ -369,6 +369,9 @@ html {
 }
 
 /* ---------- TELEFON ---------- */
+.telefon-cubugu {
+    display: none;
+}
 
 @media (max-width: 600px) {
     .menu-linkler {
@@ -377,5 +380,44 @@ html {
 
     .karsilama h1 {
         font-size: 38px;
+    }
+
+        .telefon-cubugu {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        padding: 8px;
+        background: #3a2418;
+        border-top: 2px solid #f4b740;
+    }
+
+    .telefon-cubugu a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 8px 0;
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        font-size: 20px;
+    }
+
+    .telefon-cubugu span {
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .telefon-cubugu .wp {
+        background: #1fa855;
+    }
+
+    body {
+        padding-bottom: 80px;
     }
 }

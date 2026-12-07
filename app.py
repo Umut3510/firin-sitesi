@@ -11,8 +11,18 @@ app.secret_key = os.environ.get("GIZLI_ANAHTAR", "gelistirme-icin-gecici-anahtar
 # Yönetim paneli şifresi: Gerçek şifre bilgisayar/sunucu ayarlarında durur, ASLA koda yazılmaz.
 PANEL_SIFRESI = os.environ.get("PANEL_SIFRESI", "deneme123")
 
-# WhatsApp numarası: ülke kodu (90) ile, başında 0 ve + olmadan
-WHATSAPP_NUMARASI = "905363848327"
+# İletişim bilgileri: Numara değişirse SADECE burayı değiştir
+WHATSAPP_NUMARASI = "905363848327"       # WhatsApp linkleri için: 90 ile, 0 ve + olmadan
+TELEFON_ARAMA = "+905363848327"          # "Ara" butonu için: + ile
+TELEFON_GORUNEN = "0536 384 83 27"       # Sitede yazı olarak görünecek hali
+
+@app.context_processor
+def ortak_bilgiler():
+    return {
+        "whatsapp": WHATSAPP_NUMARASI,
+        "telefon_arama": TELEFON_ARAMA,
+        "telefon": TELEFON_GORUNEN,
+    }
 
 kategori_adlari = {
     "firin": "Fırından",
