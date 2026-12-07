@@ -3,10 +3,13 @@
 {% block baslik %}Yönetim Paneli | Yıldız Unlu Mamülleri{% endblock %}
 
 {% block icerik %}
-    <main class="icerik">
-        <div class="panel-ust">
-            <h1>Gelen siparişler</h1>
-            <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
+        <main class="icerik">
+            <div class="panel-ust">
+                <h1>Gelen siparişler</h1>
+                <div class="butonlar">
+                    <a class="buton cizgili koyu" href="{{ url_for('panel_urunler') }}">Ürünler ve fiyatlar</a>
+                    <a class="buton" href="{{ url_for('cikis') }}">Çıkış yap</a>
+                </div>
         </div>
         <p>Toplam {{ siparisler|length }} sipariş</p>
 
@@ -38,6 +41,7 @@
                             <td>{{ s.notu }}</td>
                                                         <td>
                                 <form class="durum-form" method="post" action="{{ url_for('durum_degistir', siparis_id=s.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                     <select name="durum" class="durum durum-{{ s.durum }}" onchange="this.form.submit()">
                                         {% for kod, ad in durumlar.items() %}
                                             <option value="{{ kod }}" {% if kod == s.durum %}selected{% endif %}>{{ ad }}</option>

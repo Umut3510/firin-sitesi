@@ -32,6 +32,7 @@
                 {% for u in urunler %}
                     <tr class="{% if not u.aktif %}gizli-urun{% endif %}">
                         <form method="post" action="{{ url_for('urun_kaydet', urun_id=u.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <td>{{ u.ad }}</td>
                             <td>{{ kategori_adlari[u.kategori] }}</td>
                             <td><input class="fiyat-kutusu" type="text" inputmode="numeric" name="fiyat" value="{{ u.fiyat if u.fiyat is not none else '' }}"></td>
@@ -45,6 +46,7 @@
 
         <h2>Yeni ürün ekle</h2>
         <form class="form" method="post" action="{{ url_for('yeni_urun') }}">
+            <input type="gidden" name="csrf_token" value="{{ csrf_token() }}">
             <label>Ürün adı
                 <input type="text" name="ad" required>
             </label>

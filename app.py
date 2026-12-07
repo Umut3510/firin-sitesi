@@ -4,6 +4,7 @@ from urllib.parse import quote
 import sqlite3
 import os  # YENİ
 import hmac
+from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
 
@@ -13,6 +14,8 @@ app.secret_key = os.environ.get("GIZLI_ANAHTAR", "gelistirme-icin-gecici-anahtar
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.environ.get("CANLI") == "1"
+# Bütün POST formlarını CSRF saldırılarına karşı koru
+csrf = CSRFProtect(app)
 # Yönetim paneli şifresi: Gerçek şifre bilgisayar/sunucu ayarlarında durur, ASLA koda yazılmaz.
 PANEL_SIFRESI = os.environ.get("PANEL_SIFRESI", "deneme123")
 # Canlı sitede test değerleriyle çalışmayı engelle
