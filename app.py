@@ -271,7 +271,8 @@ def tesekkur():
         f"Kişi sayısı: {gosterilecek['kisi']}\n"
         f"Teslim tarihi: {gosterilecek['tarih']}\n"
         f"Ad: {gosterilecek['ad']}\n"
-        f"Telefon: {s['telefon']}"
+        f"Telefon: {s['telefon']}\n"
+        f"Teslim: Dükkandan alacağım"
     )
     if gosterilecek["not"]:
         mesaj += f"\nNot: {gosterilecek['not']}"
