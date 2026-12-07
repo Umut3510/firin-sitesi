@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google" content="notranslate">
-    <title>{% block baslik %}Yıldız Unlu Mamülleri{% endblock %}</title>
+    <meta name="theme-color" content="#121212">
+
+    <title>{% block baslik %}Yıldız Unlu Mamülleri | Bornova Mevlana'da 7/24 fırın ve kafe{% endblock %}</title>
+    <meta name="description" content="{% block aciklama %}Bornova Mevlana Mahallesi'nde 7 gün 24 saat açık fırın ve kafe. Sıcak poğaça, demli çay, kahvaltı, pasta ve toplu siparişler.{% endblock %}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Yıldız Unlu Mamülleri">
+    <meta property="og:title" content="Yıldız Unlu Mamülleri | Mahallenin yıldızı, gece gündüz">
+    <meta property="og:description" content="Bornova Mevlana'da 7/24 açık fırın ve kafe. Sıcak poğaça, demli çay, kahvaltı ve pasta siparişi.">
+    <meta property="og:image" content="{{ url_for('static', filename='img/tabela.jpg', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
