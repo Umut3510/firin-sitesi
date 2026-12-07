@@ -6,6 +6,8 @@ import os  # YENİ
 import hmac
 from flask_wtf.csrf import CSRFProtect
 import time
+import uuid
+from PIL import Image, ImageOps
 
 app = Flask(__name__)
 
@@ -15,6 +17,8 @@ app.secret_key = os.environ.get("GIZLI_ANAHTAR", "gelistirme-icin-gecici-anahtar
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.environ.get("CANLI") == "1"
+# Yüklenen dosyalar en fazla 20 MB olabilir
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 # Bütün POST formlarını CSRF saldırılarına karşı koru
 csrf = CSRFProtect(app)
 # Yönetim paneli şifresi: Gerçek şifre bilgisayar/sunucu ayarlarında durur, ASLA koda yazılmaz.
@@ -105,9 +109,10 @@ def fiyati_oku(yazi):
     return "hatali"
 
 # ---------- VERİTABANI ----------
-
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 VERITABANI = os.path.join(KLASOR, "firin.db")
+FOTO_KLASORU = os.path.join(KLASOR, "static", "urunler")
+os.makedirs(FOTO_KLASORU, exist_ok=True)
 
 
 def veritabani_baglan():
@@ -143,6 +148,11 @@ def veritabani_kur():
         )
     """)
 
+    # Eski veritabanlarına fotoğraf sütununu ekle (sadece bir kez çalışır)
+    sutunlar = [s["name"] for s in baglanti.execute("PRAGMA table_info(urunler)")]
+    if "foto" not in sutunlar:
+        baglanti.execute("ALTER TABLE urunler ADD COLUMN foto TEXT")
+    
     urun_sayisi = baglanti.execute("SELECT COUNT(*) FROM urunler").fetchone()[0]
     if urun_sayisi == 0:
         for urun in BASLANGIC_URUNLERI:
@@ -241,6 +251,33 @@ def urun_ekle(ad, fiyat, kategori):
     baglanti.commit()
     baglanti.close()
 
+def urun_getir(urun_id):
+    baglanti = veritabani_baglan()
+    urun = baglanti.execute("SELECT * FROM urunler WHERE id = ?", (urun_id,)).fetchone()
+    baglanti.close()
+    return urun
+
+
+def urun_fotosu_guncelle(urun_id, foto):
+    baglanti = veritabani_baglan()
+    baglanti.execute("UPDATE urunler SET foto = ? WHERE id = ?", (foto, urun_id))
+    baglanti.commit()
+    baglanti.close()
+
+
+def fotografi_kaydet(dosya, urun_id):
+    # Dosyayı resim olarak açmayı dene. Resim değilse None döner.
+    try:
+        resim = Image.open(dosya)
+        resim = ImageOps.exif_transpose(resim)   # yan çekilmiş telefon fotoğrafını düzelt
+        resim = resim.convert("RGB")
+    except Exception:
+        return None
+
+    resim.thumbnail((900, 900))   # en fazla 900x900 piksel, oran bozulmaz
+    dosya_adi = f"urun-{urun_id}-{uuid.uuid4().hex[:8]}.jpg"
+    resim.save(os.path.join(FOTO_KLASORU, dosya_adi), "JPEG", quality=82)
+    return dosya_adi
 
 # ---------- SAYFALAR ----------
 
@@ -406,6 +443,51 @@ def yeni_urun():
     session["panel_mesaj"] = f"{ad} eklendi."
     return redirect(url_for("panel_urunler"))
 
+@app.route("/panel/urun/<int:urun_id>/foto", methods=["POST"])
+def urun_foto_yukle(urun_id):
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+
+    urun = urun_getir(urun_id)
+    dosya = request.files.get("foto")
+    if urun is None or dosya is None or dosya.filename == "":
+        session["panel_mesaj"] = "Lütfen bir fotoğraf seçin."
+        return redirect(url_for("panel_urunler"))
+
+    yeni_ad = fotografi_kaydet(dosya, urun_id)
+    if yeni_ad is None:
+        session["panel_mesaj"] = "Bu dosya açılamadı. Lütfen JPG ya da PNG bir fotoğraf seçin."
+        return redirect(url_for("panel_urunler"))
+
+    # Eski fotoğraf varsa sil, sunucuda yer kaplamasın
+    if urun["foto"]:
+        eski = os.path.join(FOTO_KLASORU, urun["foto"])
+        if os.path.exists(eski):
+            os.remove(eski)
+
+    urun_fotosu_guncelle(urun_id, yeni_ad)
+    session["panel_mesaj"] = f"{urun['ad']} fotoğrafı yüklendi."
+    return redirect(url_for("panel_urunler"))
+
+@app.route("/panel/urun/<int:urun_id>/foto/sil", methods=["POST"])
+def urun_foto_sil(urun_id):
+    if not yonetici_mi():
+        return redirect(url_for("giris"))
+
+    urun = urun_getir(urun_id)
+    if urun is not None and urun["foto"]:
+        dosya_yolu = os.path.join(FOTO_KLASORU, urun["foto"])
+        if os.path.exists(dosya_yolu):
+            os.remove(dosya_yolu)
+        urun_fotosu_guncelle(urun_id, None)
+        session["panel_mesaj"] = f"{urun['ad']} fotoğrafı kaldırıldı."
+
+    return redirect(url_for("panel_urunler"))
+
+@app.errorhandler(413)
+def dosya_cok_buyuk(hata):
+    session["panel_mesaj"] = "Fotoğraf çok büyük. En fazla 20 MB olabilir."
+    return redirect(url_for("panel_urunler"))
 # ---------- BAŞLAT ----------
 
 veritabani_kur()

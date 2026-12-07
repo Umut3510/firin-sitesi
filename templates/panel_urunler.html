@@ -17,6 +17,8 @@
         {% endif %}
 
         <p>Fiyatı bilinmeyen ürünlerde kutuyu boş bırakın, sitede "Fiyat dükkânda" yazar. Satılmayan ürünlerin "Sitede görünsün" işaretini kaldırın.</p>
+        
+        <div class="tablo-kutu">
 
         <table class="tablo">
             <thead>
@@ -25,24 +27,42 @@
                     <th>Kategori</th>
                     <th>Fiyat (TL)</th>
                     <th>Sitede görünsün</th>
+                    <th>Fotoğraf</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 {% for u in urunler %}
                     <tr class="{% if not u.aktif %}gizli-urun{% endif %}">
-                        <form method="post" action="{{ url_for('urun_kaydet', urun_id=u.id) }}">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <td>{{ u.ad }}</td>
-                            <td>{{ kategori_adlari[u.kategori] }}</td>
-                            <td><input class="fiyat-kutusu" type="text" inputmode="numeric" name="fiyat" value="{{ u.fiyat if u.fiyat is not none else '' }}"></td>
-                            <td><input type="checkbox" name="aktif" {% if u.aktif %}checked{% endif %}></td>
-                            <td><button class="buton kucuk" type="submit">Kaydet</button></td>
-                        </form>
+                        <td>{{ u.ad }}</td>
+                        <td>{{ kategori_adlari[u.kategori] }}</td>
+                        <td><input class="fiyat-kutusu" type="text" inputmode="numeric" name="fiyat" form="urun-{{ u.id }}" value="{{ u.fiyat if u.fiyat is not none else '' }}"></td>
+                        <td><input type="checkbox" name="aktif" form="urun-{{ u.id }}" {% if u.aktif %}checked{% endif %}></td>
+                        <td>
+                            {% if u.foto %}
+                                <img class="kucuk-foto" src="{{ url_for('static', filename='urunler/' ~ u.foto) }}" alt="{{ u.ad }}">
+                                <form method="post" action="{{ url_for('urun_foto_sil', urun_id=u.id) }}" onsubmit="return confirm('Bu fotoğraf kaldırılsın mı?')">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="sil-link" type="submit">Fotoğrafı kaldır</button>
+                                </form>
+                            {% endif %}
+                            <form class="foto-form" method="post" action="{{ url_for('urun_foto_yukle', urun_id=u.id) }}" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="file" name="foto" accept="image/*" required>
+                                <button class="buton kucuk" type="submit">Yükle</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form id="urun-{{ u.id }}" method="post" action="{{ url_for('urun_kaydet', urun_id=u.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="buton kucuk" type="submit">Kaydet</button>
+                            </form>
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
+        </div>
 
         <h2>Yeni ürün ekle</h2>
         <form class="form" method="post" action="{{ url_for('yeni_urun') }}">

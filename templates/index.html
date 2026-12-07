@@ -47,6 +47,9 @@
         <div class="urunler">
             {% for urun in urunler %}
                 <div class="kart" data-kategori="{{ urun.kategori }}">
+                    {% if urun.foto %}
+                        <img class="kart-foto" src="{{ url_for('static', filename='urunler/' ~ urun.foto) }}" alt="{{ urun.ad }}" loading="lazy">
+                    {% endif %}
                     <h3>{{ urun.ad }}</h3>
                     {% if urun.fiyat %}
                         <p class="fiyat">{{ urun.fiyat }} TL</p>

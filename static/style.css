@@ -217,6 +217,15 @@ html {
     background: var(--krem-koyu);
     border-radius: 16px;
     padding: 20px;
+    overflow: hidden;
+}
+
+.kart-foto {
+    display: block;
+    width: calc(100% + 40px);
+    margin: -20px -20px 16px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
 .kart h3 {
@@ -397,6 +406,36 @@ html {
 
 .gizli-urun {
     opacity: 0.45;
+}
+.tablo-kutu {
+    overflow-x: auto;
+}
+
+.kucuk-foto {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.foto-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+.sil-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 8px;
+    color: var(--vurgu);
+    text-decoration: underline;
+    font-size: 13px;
+    cursor: pointer;
 }
 
 /* ---------- GÜVEN ŞERİDİ ---------- */
