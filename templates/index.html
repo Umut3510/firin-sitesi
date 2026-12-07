@@ -2,12 +2,20 @@
 
 {% block icerik %}
     <header class="karsilama">
-        <span class="acik"><span class="nokta"></span>Şu an açık · 7 gün 24 saat</span>
-        <h1>Bornova'nın <em>hiç sönmeyen</em> fırını</h1>
-        <p class="giris">Sabahın erken saatinde sıcak simit, gece yarısı taze poğaça. Mevlana Mahallesi'nde her gün, her saat fırından yeni çıkmış lezzetler.</p>
-        <div class="butonlar">
-            <a class="buton" href="#urunler">Ürünleri gör</a>
-            <a class="buton cizgili" href="/siparis">Pasta ve toplu sipariş</a>
+        <div class="karsilama-ic">
+            <div class="karsilama-yazi">
+                <span class="acik"><span class="nokta"></span><span id="selam">Şu an açık</span> · 7 gün 24 saat</span>
+                <h1>Mahallenin <em>yıldızı</em>, gece gündüz</h1>
+                <p class="giris">Sabah kahvaltısından gece atıştırmasına kadar, fırından yeni çıkmış poğaçalar ve demli çay sizi bekliyor. Oturup keyif yapın ya da paketleyip yanınıza alın.</p>
+                <div class="butonlar">
+                    <a class="buton" href="#urunler">Ürünleri gör</a>
+                    <a class="buton cizgili" href="/siparis">Pasta ve toplu sipariş</a>
+                </div>
+            </div>
+            <img class="karsilama-foto"
+                 src="{{ url_for('static', filename='img/tabela.jpg') }}"
+                 alt="Yıldız Unlu Mamülleri'nin gece ışıklı tabelası"
+                 width="1200" height="1600">
         </div>
     </header>
 

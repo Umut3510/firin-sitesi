@@ -75,8 +75,26 @@ html {
 .karsilama {
     background: #3a2418;
     color: white;
-    padding: 70px 20px 80px;
-    text-align: center;
+    padding: 60px 20px;
+}
+
+.karsilama-ic {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.karsilama-foto {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    object-position: center 40%;
+    border-radius: 24px;
+    border: 3px solid #f4b740;
 }
 
 .karsilama h1 {
@@ -124,7 +142,6 @@ html {
 
 .butonlar {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -419,5 +436,19 @@ html {
 
     body {
         padding-bottom: 80px;
+    }
+
+        .karsilama-ic {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: center;
+    }
+
+    .karsilama .butonlar {
+        justify-content: center;
+    }
+
+    .karsilama-foto {
+        max-height: 420px;
     }
 }
