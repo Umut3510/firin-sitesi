@@ -3,6 +3,7 @@ body {
     font-family: "Nunito Sans", Arial, sans-serif;
     background: #fffdf8;
     color: #2a1a12;
+    -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3 {
@@ -385,6 +386,84 @@ html {
     opacity: 0.45;
 }
 
+/* ---------- GÜVEN ŞERİDİ ---------- */
+
+.guven {
+    background: #f4b740;
+    color: #3a2418;
+    padding: 22px 20px;
+}
+
+.guven-ic {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.guven strong {
+    display: block;
+    font-family: "Baloo 2", Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+}
+
+.guven span {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* ---------- SIK SORULANLAR ---------- */
+
+.sss {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 20px 40px;
+}
+
+.sss details {
+    border-bottom: 1px solid #e0cfb5;
+    padding: 4px 0;
+}
+
+.sss summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 14px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.sss summary::-webkit-details-marker {
+    display: none;
+}
+
+.sss summary::after {
+    content: "+";
+    font-size: 26px;
+    color: #e2453c;
+    transition: transform 0.2s;
+}
+
+.sss details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.sss details p {
+    margin: 0 0 16px;
+    color: #6e5a4e;
+}
+
+.sss summary:focus-visible {
+    outline: 3px solid #f4b740;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
 /* ---------- TELEFON ---------- */
 .telefon-cubugu {
     display: none;
@@ -450,5 +529,16 @@ html {
 
     .karsilama-foto {
         max-height: 420px;
+    }
+
+        .guven-ic {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+
+        .guven-ic > div + div {
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+        padding-top: 12px;
     }
 }
