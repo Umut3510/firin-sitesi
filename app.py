@@ -31,6 +31,11 @@ if os.environ.get("CANLI") == "1":
 WHATSAPP_NUMARASI = "905363848327"       # WhatsApp linkleri için: 90 ile, 0 ve + olmadan
 TELEFON_ARAMA = "+905363848327"          # "Ara" butonu için: + ile
 TELEFON_GORUNEN = "0536 384 83 27"       # Sitede yazı olarak görünecek hali
+# Sipariş özelliği: True yaparsan geri açılır
+SIPARIS_ACIK = False
+# Eve sipariş linkleri: değişirse SADECE burayı değiştir
+YEMEKSEPETI_LINKI = "https://www.yemeksepeti.com/restaurant/zsgf/yildiz-unlu-mamulleri"
+TRENDYOL_LINKI = "https://tgoyemek.com/restoranlar/108154"
 
 @app.context_processor
 def ortak_bilgiler():
@@ -38,6 +43,9 @@ def ortak_bilgiler():
         "whatsapp": WHATSAPP_NUMARASI,
         "telefon_arama": TELEFON_ARAMA,
         "telefon": TELEFON_GORUNEN,
+        "siparis_acik": SIPARIS_ACIK,
+        "yemeksepeti": YEMEKSEPETI_LINKI,
+        "trendyol": TRENDYOL_LINKI,
     }
 
 kategori_adlari = {
@@ -294,6 +302,8 @@ def iletisim():
 # DEĞİŞTİ: Artık siparişi kaydedip teşekkür sayfasına YÖNLENDİRİYOR
 @app.route("/siparis", methods=["GET", "POST"])
 def siparis():
+    if not SIPARIS_ACIK:
+        return redirect(url_for("anasayfa"))
     bugun = date.today().isoformat()
 
     if request.method == "POST":
@@ -320,6 +330,8 @@ def siparis():
 # YENİ: Teşekkür sayfası artık kendi adresinde
 @app.route("/tesekkur")
 def tesekkur():
+    if not SIPARIS_ACIK:
+        return redirect(url_for("anasayfa"))
     siparis_id = session.get("son_siparis")
     if siparis_id is None:
         return redirect(url_for("siparis"))

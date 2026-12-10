@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google" content="notranslate">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#14110f">
 
     <title>{% block baslik %}Yıldız Unlu Mamülleri | Bornova Mevlana'da 7/24 fırın ve kafe{% endblock %}</title>
     <meta name="description" content="{% block aciklama %}Bornova Mevlana Mahallesi'nde 7 gün 24 saat açık fırın ve kafe. Sıcak poğaça, demli çay, kahvaltı, pasta ve toplu siparişler.{% endblock %}">
@@ -24,13 +24,13 @@
 </head>
 <body>
     <nav class="menu">
-        <a class="logo" href="/">★ Yıldız <span>Unlu Mamülleri</span></a>
+        <a class="logo" href="/"><span class="logo-yildiz">★ Yıldız</span> <span class="logo-alt">Unlu Mamülleri</span></a>
         <div class="menu-linkler">
             <a href="/#urunler">Ürünler</a>
-            <a href="/siparis">Sipariş</a>
+            <a href="/#eve-siparis">Sipariş</a>
             <a href="/iletisim">İletişim</a>
         </div>
-         <a class="buton" href="https://wa.me/{{ whatsapp }}">Sipariş ver</a>
+            <a class="buton" href="/#eve-siparis">Sipariş ver</a>
     </nav>
 
     {% block icerik %}{% endblock %}

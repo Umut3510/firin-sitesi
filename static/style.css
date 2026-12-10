@@ -1,14 +1,15 @@
 /* ---------- RENKLER ---------- */
 /* Renk değiştirmek istersen SADECE burayı değiştir */
 :root {
-    --zemin: #ffffff;
-    --yazi: #1f1f1f;
-    --soluk: #5c5c5c;
-    --vurgu: #b4441a;
-    --vurgu-koyu: #8a3313;
-    --krem: #faf7f3;
-    --krem-koyu: #f4efe9;
-    --cizgi: #ececec;
+    --zemin: #14110f;        /* vitrin siyahı: sayfa zemini */
+    --yazi: #f6efe6;         /* un beyazı: yazılar */
+    --soluk: #b9ab9c;        /* sıcak gri: açıklamalar */
+    --vurgu: #f5b335;        /* fırın sarısı: düğmeler, logo */
+    --vurgu-koyu: #ffd27a;   /* düğmenin üzerine gelince */
+    --vurgu-uzeri: #14110f;  /* sarı zemin üzerindeki yazı */
+    --krem: #1f1a16;         /* kartlar ve kutular */
+    --krem-koyu: #2c2520;    /* biraz daha açık kutular */
+    --cizgi: #2c2520;        /* ince çizgiler */
 }
 
 body {
@@ -51,8 +52,12 @@ html {
     font-size: 26px;
 }
 
-.logo span {
+.logo-yildiz {
     color: var(--vurgu);
+}
+
+.logo-alt {
+    color: var(--yazi);
     font-size: 16px;
 }
 
@@ -73,11 +78,11 @@ html {
 
 .buton {
     background: var(--vurgu);
-    color: white;
+    color: var(--vurgu-uzeri);
     text-decoration: none;
     font-weight: bold;
     padding: 10px 20px;
-    border-radius: 999px;
+    border-radius: 10px;
 }
 
 .buton:hover {
@@ -107,7 +112,7 @@ html {
     max-height: 560px;
     object-fit: cover;
     object-position: center 40%;
-    border-radius: 24px;
+    border-radius: 12px;
     border: 1px solid var(--cizgi);
 }
 
@@ -136,7 +141,7 @@ html {
     padding: 6px 16px;
     border: 1px solid var(--cizgi);
     background: var(--krem-koyu);
-    border-radius: 999px;
+    border-radius: 10px;
     font-weight: bold;
     font-size: 15px;
 }
@@ -145,14 +150,14 @@ html {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #2f8f4e;
+    background: #5fd38a;
     animation: nabiz 2s infinite;
 }
 
 @keyframes nabiz {
-    0%   { box-shadow: 0 0 0 0 rgba(47, 143, 78, 0.6); }
-    70%  { box-shadow: 0 0 0 12px rgba(47, 143, 78, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(47, 143, 78, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(95, 211, 138, 0.6); }
+    70%  { box-shadow: 0 0 0 12px rgba(95, 211, 138, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(95, 211, 138, 0); }
 }
 
 .butonlar {
@@ -169,7 +174,7 @@ html {
 
 .buton.cizgili:hover {
     background: var(--yazi);
-    color: white;
+    color: var(--vurgu-uzeri);
 }
 
 /* ---------- ÜRÜNLER ---------- */
@@ -192,8 +197,8 @@ html {
     font-weight: bold;
     padding: 10px 18px;
     border: 2px solid var(--yazi);
-    border-radius: 999px;
-    background: white;
+    border-radius: 10px;
+    background: var(--krem);
     color: var(--yazi);
     cursor: pointer;
 }
@@ -204,7 +209,7 @@ html {
 
 .sekme.aktif {
     background: var(--yazi);
-    color: white;
+    color: var(--zemin);
 }
 
 .urunler {
@@ -215,7 +220,7 @@ html {
 
 .kart {
     background: var(--krem-koyu);
-    border-radius: 16px;
+    border-radius: 12px;
     padding: 20px;
     overflow: hidden;
 }
@@ -257,8 +262,8 @@ html {
 /* ---------- ALT KISIM ---------- */
 
 .alt {
-    background: var(--yazi);
-    color: #d6d6d6;
+    background: #0d0b0a;
+    color: var(--soluk);
     text-align: center;
     padding: 30px 20px;
     margin-top: 40px;
@@ -292,7 +297,8 @@ html {
     padding: 12px;
     border: 2px solid var(--cizgi);
     border-radius: 10px;
-    background: white;
+    background: var(--krem);
+    color: var(--yazi);
 }
 
 .form input:focus,
@@ -337,7 +343,7 @@ html {
     border-collapse: collapse;
     margin-top: 20px;
     font-size: 15px;
-    background: white;
+    background: var(--krem);
 }
 
 .tablo th,
@@ -349,7 +355,7 @@ html {
 
 .tablo th {
     background: var(--yazi);
-    color: white;
+    color: var(--zemin);
 }
 
 .tablo tbody tr:hover {
@@ -366,11 +372,11 @@ html {
     font-weight: bold;
     padding: 6px 10px;
     border: none;
-    border-radius: 999px;
+    border-radius: 10px;
     cursor: pointer;
 }
 
-.durum-yeni         { background: var(--vurgu); color: white; }
+.durum-yeni         { background: var(--vurgu); color: var(--vurgu-uzeri); }
 .durum-hazirlaniyor { background: #f4b740; color: var(--yazi); }
 .durum-hazir        { background: #4be37a; color: #0f3b23; }
 .durum-teslim       { background: #e0e0e0; color: #555; }
@@ -466,6 +472,44 @@ html {
     font-weight: bold;
     font-size: 15px;
 }
+/* ---------- EVE SİPARİŞ ---------- */
+
+.eve-siparis {
+    max-width: 1060px;
+    margin: 0 auto 48px;
+    padding: 36px 24px;
+    background: var(--krem);
+    border: 1px solid var(--cizgi);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.eve-siparis h2 {
+    margin: 0 0 8px;
+    font-size: 34px;
+}
+
+.eve-siparis p {
+    color: var(--soluk);
+    margin: 0 0 20px;
+}
+
+.siparis-butonlar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.siparis-butonlar .buton {
+    padding: 14px 24px;
+}
+
+.toplu {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cizgi);
+}
 
 /* ---------- SIK SORULANLAR ---------- */
 
@@ -541,7 +585,7 @@ html {
         bottom: 0;
         z-index: 20;
         padding: 8px;
-        background: var(--yazi);
+        background: #0d0b0a;
     }
 
     .telefon-cubugu a {
@@ -563,6 +607,7 @@ html {
 
     .telefon-cubugu .wp {
         background: var(--vurgu);
+        color: var(--vurgu-uzeri);
     }
 
     body {
@@ -592,5 +637,13 @@ html {
         .guven-ic > div + div {
         border-top: 1px solid rgba(0, 0, 0, 0.2);
         padding-top: 12px;
+    }
+        .eve-siparis {
+        margin: 0 16px 32px;
+    }
+
+    .siparis-butonlar .buton {
+        flex: 1 1 100%;
+        text-align: center;
     }
 }

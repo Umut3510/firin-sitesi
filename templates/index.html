@@ -9,7 +9,7 @@
                 <p class="giris">Sabah kahvaltısından gece atıştırmasına kadar, fırından yeni çıkmış poğaçalar ve demli çay sizi bekliyor. Oturup keyif yapın ya da paketleyip yanınıza alın.</p>
                 <div class="butonlar">
                     <a class="buton" href="#urunler">Ürünleri gör</a>
-                    <a class="buton cizgili" href="/siparis">Pasta ve toplu sipariş</a>
+                    <a class="buton cizgili" href="#eve-siparis">Sipariş ver</a>
                 </div>
             </div>
             <img class="karsilama-foto"
@@ -60,6 +60,18 @@
             {% endfor %}
         </div>
     </main>
+    <section class="eve-siparis" id="eve-siparis">
+        <h2>Kapınıza gelsin</h2>
+        <p>Yıldız'ın lezzetlerini evinize de sipariş edebilirsiniz.</p>
+        <div class="siparis-butonlar">
+            <a class="buton" href="{{ yemeksepeti }}" target="_blank" rel="noopener">Yemeksepeti'nden sipariş ver</a>
+            <a class="buton" href="{{ trendyol }}" target="_blank" rel="noopener">Trendyol Go'dan sipariş ver</a>
+        </div>
+        <div class="toplu">
+            <p>Toplu sipariş ya da pasta mı istiyorsunuz? Bize yazın, birlikte ayarlayalım.</p>
+            <a class="buton cizgili" href="https://wa.me/{{ whatsapp }}?text={{ 'Merhaba, toplu sipariş / pasta için bilgi almak istiyorum.' | urlencode }}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+        </div>
+    </section>
         <section class="sss">
         <h2>Sık sorulanlar</h2>
 
@@ -75,12 +87,12 @@
 
         <details>
             <summary>Pasta ya da toplu sipariş nasıl verebilirim?</summary>
-            <p><a href="/siparis">Sipariş sayfasındaki</a> formu doldurun. Ne istediğinizi, kaç kişilik olduğunu ve hangi gün alacağınızı yazın. Siparişiniz WhatsApp'tan bize ulaşır, onayladıktan sonra hazırlarız.</p>
+            <p>WhatsApp'tan bize yazın. Ne istediğinizi, kaç kişilik olduğunu ve hangi gün alacağınızı birlikte ayarlayalım.</p>
         </details>
 
         <details>
             <summary>Eve teslimat yapıyor musunuz?</summary>
-            <p>Siparişler dükkânımızdan teslim alınır. Siparişinizi önceden verirseniz, geldiğinizde hazır olur.</p>
+            <p>Evet. Yemeksepeti ve Trendyol Go üzerinden evinize sipariş verebilirsiniz. Linkler bu sayfadaki "Kapınıza gelsin" bölümünde.</p>
         </details>
 
         <details>
