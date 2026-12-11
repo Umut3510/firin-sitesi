@@ -5,10 +5,10 @@
         <div class="karsilama-ic">
             <div class="karsilama-yazi">
                 <span class="acik"><span class="nokta"></span><span id="selam">Şu an açık</span> · 7 gün 24 saat</span>
-                <h1>Mahallenin <em>yıldızı</em>, gece gündüz</h1>
+                <h1>Yıldızlar gece çıkar, <em>bizimki 7/24 parlar.</em></h1>
                 <p class="giris">Sabah kahvaltısından gece atıştırmasına kadar, fırından yeni çıkmış poğaçalar ve demli çay sizi bekliyor. Oturup keyif yapın ya da paketleyip yanınıza alın.</p>
                 <div class="butonlar">
-                    <a class="buton" href="#urunler">Ürünleri gör</a>
+                    <a class="buton" href="#menu">Menüye göz at</a>
                     <a class="buton cizgili" href="#eve-siparis">Sipariş ver</a>
                 </div>
             </div>
@@ -36,28 +36,33 @@
         </div>
     </section>
 
-    <main class="icerik" id="urunler">
-        <h2>Ürünlerimiz</h2>
-        <div class="sekmeler">
-            <button class="sekme aktif" data-kategori="hepsi">Hepsi</button>
-            {% for kod, ad in kategori_adlari.items() %}
-                <button class="sekme" data-kategori="{{ kod }}">{{ ad }}</button>
-            {% endfor %}
-        </div>
-        <div class="urunler">
-            {% for urun in urunler %}
-                <div class="kart" data-kategori="{{ urun.kategori }}">
-                    {% if urun.foto %}
-                        <img class="kart-foto" src="{{ url_for('static', filename='urunler/' ~ urun.foto) }}" alt="{{ urun.ad }}" loading="lazy">
-                    {% endif %}
-                    <h3>{{ urun.ad }}</h3>
-                    {% if urun.fiyat %}
-                        <p class="fiyat">{{ urun.fiyat }} TL</p>
+    <main class="menu-bolum" id="menu">
+        <span class="ust-baslik">Vitrinimiz</span>
+        <h2>Bugün tezgâhta neler var?</h2>
+        <p class="menu-aciklama">Çeşitlerin hepsi vitrinde. İşte bir tadımlık.</p>
+
+        <div class="vitrin-grid">
+            {% for k in menu %}
+                <div class="vitrin-kart">
+                    {% if k.foto %}
+                        <img class="vitrin-foto" src="{{ url_for('static', filename='urunler/' ~ k.foto) }}" alt="{{ k.ad }}" loading="lazy">
                     {% else %}
-                        <p class="fiyat yok">Fiyat dükkânda</p>
+                        <span class="vitrin-foto bos">Fotoğraf yakında</span>
                     {% endif %}
+                    <div class="vitrin-yazi">
+                        <h3>{{ k.ad }}</h3>
+                        <p>{{ k.cumle }}</p>
+                    </div>
                 </div>
             {% endfor %}
+        </div>
+
+        <div class="vitrin-davet">
+            <p>Hepsini saymaya sayfa yetmez.<br><strong>Gelin vitrinin önünde seçin, ya da kapınıza gelsin.</strong></p>
+            <div class="butonlar">
+                <a class="buton" href="#eve-siparis">Sipariş ver</a>
+                <a class="buton cizgili" href="{{ harita }}" target="_blank" rel="noopener">Yol tarifi</a>
+            </div>
         </div>
     </main>
     <section class="eve-siparis" id="eve-siparis">
@@ -71,6 +76,11 @@
             <p>Toplu sipariş ya da pasta mı istiyorsunuz? Bize yazın, birlikte ayarlayalım.</p>
             <a class="buton cizgili" href="https://wa.me/{{ whatsapp }}?text={{ 'Merhaba, toplu sipariş / pasta için bilgi almak istiyorum.' | urlencode }}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
         </div>
+    </section>
+    <section class="davet">
+        <p class="davet-soz">Gözünüz burada doysun,<br><em>gönlünüz Yıldız'da.</em></p>
+        <p class="davet-adres">Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir</p>
+        <a class="buton" href="{{ harita }}" target="_blank" rel="noopener">Yol tarifi al</a>
     </section>
         <section class="sss">
         <h2>Sık sorulanlar</h2>

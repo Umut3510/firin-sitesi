@@ -36,6 +36,8 @@ SIPARIS_ACIK = False
 # Eve sipariş linkleri: değişirse SADECE burayı değiştir
 YEMEKSEPETI_LINKI = "https://www.yemeksepeti.com/restaurant/zsgf/yildiz-unlu-mamulleri"
 TRENDYOL_LINKI = "https://tgoyemek.com/restoranlar/108154"
+# Yol tarifi linki (Google Haritalar)
+HARITA_LINKI = "https://www.google.com/maps/search/?api=1&query=Y%C4%B1ld%C4%B1z%20Unlu%20Mam%C3%BClleri%20Bornova&query_place_id=ChIJy0NesNJ8uRQRkOkbK8ogLp0"
 
 @app.context_processor
 def ortak_bilgiler():
@@ -46,13 +48,34 @@ def ortak_bilgiler():
         "siparis_acik": SIPARIS_ACIK,
         "yemeksepeti": YEMEKSEPETI_LINKI,
         "trendyol": TRENDYOL_LINKI,
+        "harita": HARITA_LINKI,
     }
 
+# Menü kategorileri: soldaki kod veritabanında, sağdaki yazı sitede.
+# Sitede bu sırayla görünür.
 kategori_adlari = {
-    "firin": "Fırından",
-    "borek": "Börek",
-    "tatli": "Tatlı",
-    "icecek": "İçecek",
+    "kahvalti": "Serpme kahvaltı",
+    "pogaca": "Poğaça çeşitleri",
+    "acma": "Açma çeşitleri",
+    "boyoz": "Boyoz çeşitleri",
+    "borek": "Börek çeşitleri",
+    "izmir": "Gevrek ve kumru",
+    "kurabiye": "Kurabiye çeşitleri",
+    "tatli": "Pasta ve tatlılar",
+    "icecek": "İçecek çeşitleri",
+}
+
+# Her kategorinin kartında görünecek kısa cümle
+KATEGORI_CUMLELERI = {
+    "kahvalti": "Uzun, keyifli sofralar",
+    "pogaca": "Sabah da gece de sıcacık",
+    "acma": "Yumuşacık, kat kat",
+    "boyoz": "İzmir'in vazgeçilmezi",
+    "borek": "Çayın en iyi arkadaşı",
+    "izmir": "Gevrek, kumru ve gevrek tost",
+    "kurabiye": "Tuzlusu da tatlısı da vitrinde",
+    "tatli": "Doğum günü, kutlama, özel gün pastaları",
+    "icecek": "Demli çay her an hazır",
 }
 # Sipariş durumları: soldaki kod veritabanında, sağdaki yazı ekranda
 DURUMLAR = {
@@ -168,7 +191,8 @@ def veritabani_kur():
                 "INSERT INTO urunler (ad, fiyat, kategori) VALUES (?, ?, ?)",
                 (urun["ad"], urun["fiyat"], urun["kategori"]),
             )
-
+                # Eski "Fırından" kategorisindeki ürünleri "Poğaça ve açma"ya taşı
+            baglanti.execute("UPDATE urunler SET kategori = 'pogaca' WHERE kategori = 'firin'")
     baglanti.commit()
     baglanti.close()
 
@@ -240,11 +264,11 @@ def tum_urunleri_getir():
     return urunler
 
 
-def urun_guncelle(urun_id, fiyat, aktif):
+def urun_guncelle(urun_id, fiyat, aktif, kategori):
     baglanti = veritabani_baglan()
     baglanti.execute(
-        "UPDATE urunler SET fiyat = ?, aktif = ? WHERE id = ?",
-        (fiyat, aktif, urun_id),
+        "UPDATE urunler SET fiyat = ?, aktif = ?, kategori = ? WHERE id = ?",
+        (fiyat, aktif, kategori, urun_id),
     )
     baglanti.commit()
     baglanti.close()
@@ -287,11 +311,25 @@ def fotografi_kaydet(dosya, urun_id):
     resim.save(os.path.join(FOTO_KLASORU, dosya_adi), "JPEG", quality=82)
     return dosya_adi
 
+def menu_hazirla():
+    # Her kategori için bir kart hazırlar. Kartın fotoğrafı,
+    # o kategoride fotoğrafı olan ilk ürünün fotoğrafıdır.
+    urunler = urunleri_getir()
+    menu = []
+    for kod, ad in kategori_adlari.items():
+        foto = None
+        for u in urunler:
+            if u["kategori"] == kod and u["foto"]:
+                foto = u["foto"]
+                break
+        menu.append({"kod": kod, "ad": ad, "cumle": KATEGORI_CUMLELERI.get(kod, ""), "foto": foto})
+    return menu
+
 # ---------- SAYFALAR ----------
 
 @app.route("/")
 def anasayfa():
-    return render_template("index.html", urunler=urunleri_getir(), kategori_adlari=kategori_adlari)
+    return render_template("index.html", menu=menu_hazirla())
 
 
 @app.route("/iletisim")
@@ -432,8 +470,13 @@ def urun_kaydet(urun_id):
         session["panel_mesaj"] = "Fiyat sadece rakamlardan oluşmalı. Değişiklik kaydedilmedi."
         return redirect(url_for("panel_urunler"))
 
+    kategori = request.form.get("kategori")
+    if kategori not in kategori_adlari:
+        session["panel_mesaj"] = "Geçersiz kategori. Değişiklik kaydedilmedi."
+        return redirect(url_for("panel_urunler"))
+
     aktif = 1 if "aktif" in request.form else 0
-    urun_guncelle(urun_id, fiyat, aktif)
+    urun_guncelle(urun_id, fiyat, aktif, kategori)
     session["panel_mesaj"] = "Ürün güncellendi."
     return redirect(url_for("panel_urunler"))
 

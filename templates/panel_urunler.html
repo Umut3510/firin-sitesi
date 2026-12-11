@@ -35,7 +35,13 @@
                 {% for u in urunler %}
                     <tr class="{% if not u.aktif %}gizli-urun{% endif %}">
                         <td>{{ u.ad }}</td>
-                        <td>{{ kategori_adlari[u.kategori] }}</td>
+                                                <td>
+                            <select class="kategori-sec" name="kategori" form="urun-{{ u.id }}">
+                                {% for kod, ad in kategori_adlari.items() %}
+                                    <option value="{{ kod }}" {% if kod == u.kategori %}selected{% endif %}>{{ ad }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
                         <td><input class="fiyat-kutusu" type="text" inputmode="numeric" name="fiyat" form="urun-{{ u.id }}" value="{{ u.fiyat if u.fiyat is not none else '' }}"></td>
                         <td><input type="checkbox" name="aktif" form="urun-{{ u.id }}" {% if u.aktif %}checked{% endif %}></td>
                         <td>

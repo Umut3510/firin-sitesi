@@ -391,12 +391,20 @@ html {
     font-weight: bold;
 }
 
-.fiyat-kutusu {
+.fiyat-kutusu,
+.kategori-sec {
     width: 90px;
+    font-family: inherit;
     font-size: 16px;
     padding: 8px;
     border: 2px solid var(--cizgi);
     border-radius: 8px;
+    background: var(--zemin);
+    color: var(--yazi);
+}
+
+.kategori-sec {
+    width: auto;
 }
 
 .buton.kucuk {
@@ -472,6 +480,130 @@ html {
     font-weight: bold;
     font-size: 15px;
 }
+/* ---------- VİTRİN (KATEGORİLER) ---------- */
+
+.menu-bolum {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px 40px;
+}
+
+.ust-baslik {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--vurgu);
+}
+
+.menu-bolum h2 {
+    font-size: 40px;
+    margin: 6px 0 4px;
+}
+
+.menu-aciklama {
+    color: var(--soluk);
+    margin: 0 0 24px;
+}
+
+.vitrin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.vitrin-kart {
+    background: var(--krem);
+    border: 1px solid var(--cizgi);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.vitrin-foto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.vitrin-foto.bos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--krem-koyu);
+    color: var(--soluk);
+    font-size: 13px;
+}
+
+.vitrin-yazi {
+    padding: 14px 16px 16px;
+}
+
+.vitrin-yazi h3 {
+    margin: 0 0 4px;
+    font-size: 22px;
+}
+
+.vitrin-yazi p {
+    margin: 0;
+    color: var(--soluk);
+    font-size: 15px;
+}
+
+.vitrin-davet {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.vitrin-davet p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--soluk);
+    margin: 0 0 18px;
+}
+
+.vitrin-davet strong {
+    color: var(--yazi);
+}
+
+.vitrin-davet .butonlar {
+    justify-content: center;
+}
+
+/* ---------- DAVET ---------- */
+
+.davet {
+    background: var(--vurgu);
+    color: var(--vurgu-uzeri);
+    text-align: center;
+    padding: 48px 20px;
+}
+
+.davet-soz {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+.davet-soz em {
+    font-style: italic;
+}
+
+.davet-adres {
+    margin: 0 0 22px;
+}
+
+.davet .buton {
+    background: var(--vurgu-uzeri);
+    color: var(--yazi);
+    display: inline-block;
+}
+
+.davet .buton:hover {
+    background: #000;
+}
+
 /* ---------- EVE SİPARİŞ ---------- */
 
 .eve-siparis {
@@ -638,6 +770,35 @@ html {
         border-top: 1px solid rgba(0, 0, 0, 0.2);
         padding-top: 12px;
     }
+        .menu-bolum h2 {
+        font-size: 32px;
+    }
+
+        .vitrin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .vitrin-kart:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .vitrin-yazi {
+        padding: 10px 12px 12px;
+    }
+
+    .vitrin-yazi h3 {
+        font-size: 18px;
+    }
+
+    .vitrin-yazi p {
+        font-size: 13px;
+    }
+
+    .davet-soz {
+        font-size: 30px;
+    }
+
         .eve-siparis {
         margin: 0 16px 32px;
     }
