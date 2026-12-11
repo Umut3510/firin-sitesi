@@ -28,9 +28,9 @@ if os.environ.get("CANLI") == "1":
     if PANEL_SIFRESI == "deneme123" or app.secret_key == "gelistirme-icin-gecici-anahtar":
         raise RuntimeError("Canlı sitede gerçek PANEL_SIFRESI ve GIZLI_ANAHTAR ayarlanmalı!")
 # İletişim bilgileri: Numara değişirse SADECE burayı değiştir
-WHATSAPP_NUMARASI = "905363848327"       # WhatsApp linkleri için: 90 ile, 0 ve + olmadan
-TELEFON_ARAMA = "+905363848327"          # "Ara" butonu için: + ile
-TELEFON_GORUNEN = "0536 384 83 27"       # Sitede yazı olarak görünecek hali
+WHATSAPP_NUMARASI = "905445305598"       # WhatsApp linkleri için: 90 ile, 0 ve + olmadan
+TELEFON_ARAMA = "+905445305598"          # "Ara" butonu için: + ile
+TELEFON_GORUNEN = "0544 530 55 98"       # Sitede yazı olarak görünecek hali
 # Sipariş özelliği: True yaparsan geri açılır
 SIPARIS_ACIK = False
 # Eve sipariş linkleri: değişirse SADECE burayı değiştir
@@ -38,6 +38,9 @@ YEMEKSEPETI_LINKI = "https://www.yemeksepeti.com/restaurant/zsgf/yildiz-unlu-mam
 TRENDYOL_LINKI = "https://tgoyemek.com/restoranlar/108154"
 # Yol tarifi linki (Google Haritalar)
 HARITA_LINKI = "https://www.google.com/maps/search/?api=1&query=Y%C4%B1ld%C4%B1z%20Unlu%20Mam%C3%BClleri%20Bornova&query_place_id=ChIJy0NesNJ8uRQRkOkbK8ogLp0"
+# Pasta Instagram hesabı
+INSTAGRAM_LINKI = "https://www.instagram.com/yildizunlumamulleripatiseri/"
+INSTAGRAM_KULLANICI = "yildizunlumamulleripatiseri"
 
 @app.context_processor
 def ortak_bilgiler():
@@ -49,6 +52,8 @@ def ortak_bilgiler():
         "yemeksepeti": YEMEKSEPETI_LINKI,
         "trendyol": TRENDYOL_LINKI,
         "harita": HARITA_LINKI,
+        "instagram": INSTAGRAM_LINKI,
+        "instagram_kullanici": INSTAGRAM_KULLANICI,
     }
 
 # Menü kategorileri: soldaki kod veritabanında, sağdaki yazı sitede.
@@ -322,7 +327,8 @@ def menu_hazirla():
             if u["kategori"] == kod and u["foto"]:
                 foto = u["foto"]
                 break
-        menu.append({"kod": kod, "ad": ad, "cumle": KATEGORI_CUMLELERI.get(kod, ""), "foto": foto})
+        kategori_urunleri = [{"ad": u["ad"], "fiyat": u["fiyat"]} for u in urunler if u["kategori"] == kod]
+        menu.append({"kod": kod, "ad": ad, "cumle": KATEGORI_CUMLELERI.get(kod, ""), "foto": foto, "urunler": kategori_urunleri})
     return menu
 
 # ---------- SAYFALAR ----------

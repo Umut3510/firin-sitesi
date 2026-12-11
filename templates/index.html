@@ -1,113 +1,499 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0c0b09">
+<title>Yıldız Unlu Mamülleri | Bornova Mevlana'da 7/24 fırın ve kafe</title>
+<meta name="description" content="Bornova Mevlana Mahallesi'nde 7 gün 24 saat açık fırın ve kafe. Sıcak poğaça, demli çay, serpme kahvaltı, gevrek, kumru, pasta ve toplu siparişler.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Yıldız Unlu Mamülleri">
+<meta property="og:title" content="Yıldız Unlu Mamülleri | Mahallenin yıldızı, gece gündüz">
+<meta property="og:description" content="Bornova Mevlana'da 7/24 açık fırın ve kafe. Sıcak poğaça, demli çay, kahvaltı ve pasta siparişi.">
+<meta property="og:image" content="{{ url_for('static', filename='img/tabela.jpg', _external=True) }}">
+<meta property="og:url" content="{{ request.url }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Yıldız Unlu Mamülleri","description":"Bornova Mevlana'da 7 gün 24 saat açık fırın ve kafe.","url":"{{ url_for('anasayfa', _external=True) }}","image":"{{ url_for('static', filename='img/tabela.jpg', _external=True) }}","telephone":"{{ telefon_arama }}","address":{"@type":"PostalAddress","streetAddress":"Mevlana Mah. 1722. Sk. No: 25/A","postalCode":"35050","addressLocality":"Bornova","addressRegion":"İzmir","addressCountry":"TR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],"hasMap":"{{ harita }}","sameAs":["{{ instagram }}"],"servesCuisine":"Fırın ürünleri","priceRange":"₺"}
+</script>
+<link rel="icon" href="{{ url_for('static', filename='img/logo-sm.jpg') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0c0b09;--k2:#16140f;--y:#ffc509;--y2:#e6a800;--yd:#8a6200;--cr:#fbf5e8;--cr2:#f3ead4;--ink:#1d1a13;--mute:#6c6555;--line:#e6dcc4;--wa:#1fa855;--red:#d64531}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--cr);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,54px)}
+h2 em{font-style:normal;color:var(--yd)}
+.night h2 em{color:var(--y)}
+h3{font-size:21px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
+.band{padding-block:clamp(60px,7vw,100px)}
+.night{background:var(--k);color:#f6f1e4}
+.night .lead{color:#c9c1ac}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--yd);margin-bottom:14px}
+.night .kick{color:var(--y)}
+.kick::before{content:"★";font-size:14px;letter-spacing:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:58ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:14px 22px;font:600 16px/1.1 Outfit,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn svg{width:19px;height:19px;flex:none}
+.b-y{background:var(--y);color:#1a1300}
+.b-k{background:var(--k);color:#fff}
+.b-wa{background:var(--wa);color:#fff}
+.b-ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
 
-{% block icerik %}
-    <header class="karsilama">
-        <div class="karsilama-ic">
-            <div class="karsilama-yazi">
-                <span class="acik"><span class="nokta"></span><span id="selam">Şu an açık</span> · 7 gün 24 saat</span>
-                <h1>Yıldızlar gece çıkar, <em>bizimki 7/24 parlar.</em></h1>
-                <p class="giris">Sabah kahvaltısından gece atıştırmasına kadar, fırından yeni çıkmış poğaçalar ve demli çay sizi bekliyor. Oturup keyif yapın ya da paketleyip yanınıza alın.</p>
-                <div class="butonlar">
-                    <a class="buton" href="#menu">Menüye göz at</a>
-                    <a class="buton cizgili" href="#eve-siparis">Sipariş ver</a>
-                </div>
-            </div>
-            <img class="karsilama-foto"
-                 src="{{ url_for('static', filename='img/tabela.jpg') }}"
-                 alt="Yıldız Unlu Mamülleri'nin gece ışıklı tabelası"
-                 width="1200" height="1600">
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(12,11,9,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #2a261c}
+.top .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font:900 20px/1 "Roboto Slab",serif;color:var(--y);display:block;letter-spacing:.02em}
+.brand small{font:600 10.5px/1 Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d8d0bb}
+.nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;color:#d8d0bb}.nav a:hover{color:var(--y)}
+.top .btn{padding:11px 16px;font-size:15px}
+@media(max-width:900px){.nav{display:none}}
+@media(max-width:480px){.top .b-ol{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--k);color:#fff;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 60% at 74% 48%,rgba(255,197,9,.22),transparent 70%),radial-gradient(30% 40% at 10% 100%,rgba(255,197,9,.08),transparent 70%)}
+.stars{position:absolute;inset:0;z-index:-1;opacity:.55}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3c4;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:clamp(50px,6vw,90px);min-height:min(84vh,720px)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr}.crest{order:-1;max-width:210px}}
+.live{display:inline-flex;align-items:center;gap:10px;background:rgba(255,197,9,.1);border:1px solid rgba(255,197,9,.35);color:var(--y);border-radius:99px;padding:8px 14px 8px 12px;font-weight:600;font-size:14.5px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ed17e;box-shadow:0 0 0 0 rgba(62,209,126,.7);animation:pg 1.7s infinite}
+@keyframes pg{70%{box-shadow:0 0 0 11px rgba(62,209,126,0)}100%{box-shadow:0 0 0 0 rgba(62,209,126,0)}}
+.hero h1{font-size:clamp(46px,7vw,84px);margin-top:20px}
+.hero h1 span{color:var(--y)}
+.hero .lead{color:#d8d0bb;max-width:42ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-cta .btn{padding:16px 24px;font-size:17px}
+.crest{justify-self:center;width:100%;max-width:440px;position:relative}
+.crest img{width:100%;border-radius:50%;filter:drop-shadow(0 0 60px rgba(255,197,9,.25))}
+.crest::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:1px dashed rgba(255,197,9,.35);animation:rot 80s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.stars i,.dot,.crest::after{animation:none}}
+
+/* strip */
+.strip{background:var(--y);color:#1a1300}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:20px 16px;border-left:1px solid rgba(0,0,0,.14)}
+.strip div:first-child{border-left:0}
+.strip b{display:block;font:900 28px/1.05 "Roboto Slab",serif}
+.strip span{font-weight:500;font-size:14.5px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0}.strip div{border-top:1px solid rgba(0,0,0,.14)}.strip div:nth-child(-n+2){border-top:0}}
+
+/* now */
+.now{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media(max-width:880px){.now{grid-template-columns:1fr}}
+.clock{font:900 clamp(64px,9vw,110px)/1 "Roboto Slab",serif;color:var(--ink);letter-spacing:-.03em}
+.clock small{display:block;font:600 15px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--yd);margin-bottom:8px}
+.tabs-t{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs-t button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font:500 14.5px Outfit,sans-serif;cursor:pointer;color:var(--ink)}
+.tabs-t button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--y)}
+.pick{background:var(--k);color:#fff;border-radius:22px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.pick::after{content:"★";position:absolute;right:-10px;top:-40px;font-size:220px;color:rgba(255,197,9,.07);line-height:1}
+.pick .tag{display:inline-block;font:700 12.5px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+.pick h3{font-size:clamp(26px,3vw,34px);color:#fff}
+.pick p{color:#d0c8b2;margin:10px 0 18px;position:relative;z-index:1}
+.combo{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;position:relative;z-index:1}
+.combo .it{background:#1c1913;border:1px solid #2f2a1e;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.combo .it b{font-weight:600}
+.combo .it span{color:var(--y);font-weight:700;white-space:nowrap}
+.combo .it span.d{color:#a59c86;font-weight:500;font-size:14px}
+
+/* order */
+.ord{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:start}
+@media(max-width:900px){.ord{grid-template-columns:1fr}}
+.apps{display:grid;gap:12px;margin-top:26px}
+.app{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;transition:border-color .2s,transform .2s}
+.app:hover{border-color:var(--y2);transform:translateY(-2px)}
+.app .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 15px Outfit,sans-serif;flex:none}
+.app small{display:block;color:var(--mute);font-size:13.5px}
+.app b{font-size:17px;font-weight:600}
+.app .go{margin-left:auto;font-size:22px;color:var(--yd)}
+.form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px -34px rgba(60,40,0,.4)}
+.form h3{font-size:28px;margin-bottom:6px}
+.tips{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.tips li{display:flex;flex-direction:column;background:var(--cr);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tips b{font-weight:600}
+.tips span{color:var(--mute);font-size:14.5px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctas .btn{padding:15px 12px}
+@media(max-width:520px){.ctas{grid-template-columns:1fr}}
+.form .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.fs{border:0;padding:0;margin:0 0 16px}
+.fs legend,.lbl{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:14.5px;font-weight:500;background:var(--cr)}
+.chips input:checked+span{background:var(--k);border-color:var(--k);color:var(--y)}
+.chips input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.t{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--cr);color:var(--ink)}
+textarea.t{min-height:76px;resize:vertical}
+.f{margin-bottom:14px}
+.err{color:var(--red);font-weight:600;font-size:14.5px;min-height:1em;margin:2px 0 10px}
+.submit{width:100%;padding:16px;font-size:17px}
+.out{display:none;margin-top:16px;border-radius:14px;background:var(--cr);border:1px solid var(--line);padding:16px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 Outfit,sans-serif;margin:0 0 14px}
+.out .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* rating + faq */
+.rate{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px)}
+@media(max-width:760px){.rate{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.rate .big{font:900 72px/1 "Roboto Slab",serif}
+.rate .st{color:var(--y2);font-size:24px;letter-spacing:3px}
+.rate p{margin:0;color:var(--mute)}
+.faq{max-width:820px;margin:34px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 40px 19px 0;font-weight:600;font-size:17.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font:800 30px "Roboto Slab",serif;color:var(--yd);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--mute)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cards{display:grid;gap:12px}
+.cc{display:flex;gap:16px;align-items:center;background:#1c1913;border:1px solid #2f2a1e;border-radius:16px;padding:16px 18px;text-decoration:none;transition:border-color .2s}
+.cc:hover{border-color:var(--y)}
+.cc .ic{width:46px;height:46px;border-radius:12px;background:var(--y);color:#1a1300;display:grid;place-items:center;flex:none}
+.cc .ic svg{width:22px;height:22px}
+.cc small{display:block;color:#a59c86;font-size:13px}
+.cc b{font-weight:600;font-size:16.5px}
+footer{background:#060504;color:#8f8775;font-size:14px;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(12,11,9,.95);backdrop-filter:blur(8px);border-top:1px solid #2a261c}.mbar .btn{padding:13px 6px;font-size:15px}body{padding-bottom:76px}}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--k);color:var(--y);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:80;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* sit */
+.sit{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media(max-width:880px){.sit{grid-template-columns:1fr}}
+.sit-foto{width:100%;max-height:620px;object-fit:cover;border-radius:22px;border:1px solid #2f2a1e;box-shadow:0 30px 70px -30px rgba(255,197,9,.25)}
+@media(max-width:880px){.sit-foto{max-height:460px}}
+.feat{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+.feat li{background:#1c1913;border:1px solid #2f2a1e;border-radius:14px;padding:14px 16px}
+.feat b{display:block;color:var(--y);font-weight:600}
+.feat span{color:#c9c1ac;font-size:14.5px}
+
+/* vitrin */
+.vitrin{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+@media(max-width:900px){.vitrin{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vitrin{grid-template-columns:1fr}}
+.vk{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.vk:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(60,40,0,.35)}
+.vk-foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cr2)}
+.vk-foto.bos{display:grid;place-items:center;font-size:54px;color:#e8d9b0;background:var(--k)}
+.vk-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vk-b p{margin:0;color:var(--mute);font-size:15px}
+.vk-urun{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.vk-urun li{background:var(--cr);border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13.5px;font-weight:500}
+.vk-urun b{color:var(--yd)}
+.davet{margin-top:30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--cr2);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.davet p{margin:0;font-size:17px}
+.combo .it span{color:var(--y)}
+.crest img{height:auto}
+.sit-foto{height:auto}
+@media(max-width:880px){.crest{max-width:210px}}
+/* instagram */
+.b-ig{background:linear-gradient(45deg,#f9a825 0%,#e1306c 50%,#833ab4 100%);color:#fff}
+.ig-wide{width:100%;margin:0 0 10px;padding:15px 12px;white-space:normal;text-align:center}
+.vk-ig{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-weight:600;font-size:14.5px;color:#c1356b;text-decoration:none}
+.vk-ig svg{width:17px;height:17px}
+.vk-ig:hover{text-decoration:underline}
+.pasta{background:var(--cr2)}
+.pasta-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,60px);align-items:center}
+@media(max-width:880px){.pasta-in{grid-template-columns:1fr}}
+.igc{display:block;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:0 30px 60px -34px rgba(131,58,180,.45);transition:transform .2s;max-width:440px;justify-self:center;width:100%}
+.igc:hover{transform:translateY(-3px)}
+.igc-top{display:flex;align-items:center;gap:14px}
+.igc-av{width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4);flex:none}
+.igc-av img{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.igc-top b{display:block;font-size:15.5px;word-break:break-all}
+.igc-top small{color:var(--mute);font-size:13.5px}
+.igc-bio{list-style:none;padding:0;margin:16px 0;display:grid;gap:4px;font-size:15px}
+.igc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;overflow:hidden}
+.igc-grid i{aspect-ratio:1;background:linear-gradient(135deg,#f7e3b5,#efc6d3)}
+.igc-grid i:nth-child(2n){background:linear-gradient(135deg,#f3d1dc,#e6d4f0)}
+.igc-grid i:nth-child(3n){background:linear-gradient(135deg,#ffe9a8,#f6c9a0)}
+.igc-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4);color:#fff;border-radius:12px;padding:13px;font-weight:600}
+.igc-btn svg{width:19px;height:19px}
+
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('anasayfa') }}" aria-label="Yıldız Unlu Mamülleri ana sayfa"><img src="{{ url_for('static', filename='img/logo-sm.jpg') }}" alt="" width="46" height="46"><span><b>YILDIZ</b><small>Unlu Mamülleri</small></span></a>
+    <nav class="nav" aria-label="Bölümler"><a href="#simdi">Şimdi ne yesem?</a><a href="#vitrin">Vitrin</a><a href="#pasta">Pastalar</a><a href="#oturma">Oturma alanı</a><a href="#siparis">Sipariş</a><a href="#iletisim">İletişim</a></nav>
+    <a class="btn b-ol" href="tel:{{ telefon_arama }}"><svg><use href="#i-ph"/></svg>Ara</a>
+    <a class="btn b-y" href="#siparis">Sipariş ver</a>
+  </div>
+</header>
+
+<main id="ust">
+<section class="hero">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="live"><span class="dot" aria-hidden="true"></span><span id="liveTxt">Şu an açığız · 7 gün 24 saat</span></span>
+      <h1>Yıldızlar gece çıkar, <span>bizimki 7/24 parlar.</span></h1>
+      <p class="lead">Sabah kahvaltısından gece atıştırmasına kadar fırından yeni çıkmış poğaçalar ve demli çay sizi bekliyor. Oturup keyif yapın ya da paketleyip yanınıza alın.</p>
+      <div class="hero-cta">
+        <a class="btn b-y" href="#vitrin">Vitrine göz at</a>
+        <a class="btn b-ol" href="#siparis"><svg><use href="#i-bag"/></svg>Sipariş ver</a>
+      </div>
+    </div>
+    <div class="crest"><img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="Yıldız Unlu Mamülleri logosu: başak çelenkli, yel değirmenli arma" width="560" height="560"></div>
+  </div>
+</section>
+
+<section class="strip" aria-label="Kısaca">
+  <div class="wrap">
+    <div><b>★ 4,2</b><span>Google'da 200+ değerlendirme</span></div>
+    <div><b>7/24</b><span>Gece gündüz açığız</span></div>
+    <div><b>Mevlana</b><span>Bornova'nın içinde</span></div>
+    <div><b>Kafe</b><span>Oturup keyif yapın</span></div>
+  </div>
+</section>
+
+<section class="band" id="simdi">
+  <div class="wrap now">
+    <div>
+      <span class="kick">Şimdi ne yesem?</span>
+      <div class="clock" aria-live="polite"><small id="partName">Şu an</small><span id="clk">--:--</span></div>
+      <p class="lead">Saatine göre ne iyi gider, biz söyleyelim. Gece üçte de kapımız açık.</p>
+      <div class="tabs-t" id="parts" role="group" aria-label="Günün saati">
+        <button type="button" data-p="sabah" aria-pressed="false">Sabah</button>
+        <button type="button" data-p="ogle" aria-pressed="false">Öğle</button>
+        <button type="button" data-p="aksam" aria-pressed="false">Akşam</button>
+        <button type="button" data-p="gece" aria-pressed="false">Gece</button>
+      </div>
+    </div>
+    <div class="pick" id="pick" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="vitrin" style="padding-top:0">
+  <div class="wrap">
+    <span class="kick">Vitrinimiz</span>
+    <h2>Bugün tezgâhta <em>neler var?</em></h2>
+    <p class="lead">Çeşitlerin hepsi vitrinde. İşte bir tadımlık.</p>
+    <div class="vitrin">
+      {% for k in menu %}
+      <article class="vk">
+        {% if k.foto %}
+        <img class="vk-foto" src="{{ url_for('static', filename='urunler/' ~ k.foto) }}" alt="{{ k.ad }}" loading="lazy">
+        {% else %}
+        <span class="vk-foto bos" aria-hidden="true">★</span>
+        {% endif %}
+        <div class="vk-b">
+          <h3>{{ k.ad }}</h3>
+          <p>{{ k.cumle }}</p>
+          {% if k.urunler %}
+          <ul class="vk-urun">
+            {% for u in k.urunler %}<li>{{ u.ad }}{% if u.fiyat %} <b>{{ u.fiyat }} TL</b>{% endif %}</li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if k.kod == 'tatli' %}
+          <a class="vk-ig" href="{{ instagram }}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Pasta örneklerini Instagram'da gör</a>
+          {% endif %}
         </div>
-    </header>
-     
-        <section class="guven">
-        <div class="guven-ic">
-            <div>
-                <strong>★ 4,2 Google puanı</strong>
-                <span>200'den fazla müşteri değerlendirmesi</span>
-            </div>
-            <div>
-                <strong>7 gün 24 saat</strong>
-                <span>Gece gündüz açığız</span>
-            </div>
-            <div>
-                <strong>Oturup keyif yapın</strong>
-                <span>Kahvaltı, çay ve sıcak poğaça</span>
-            </div>
-        </div>
-    </section>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="davet">
+      <p>Hepsini saymaya sayfa yetmez.<br><strong>Gelin vitrinin önünde seçin, ya da kapınıza gelsin.</strong></p>
+      <div class="hero-cta" style="margin-top:0">
+        <a class="btn b-k" style="color:var(--y)" href="#siparis"><svg><use href="#i-bag"/></svg>Sipariş ver</a>
+        <a class="btn b-ol" href="{{ harita }}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Yol tarifi</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main class="menu-bolum" id="menu">
-        <span class="ust-baslik">Vitrinimiz</span>
-        <h2>Bugün tezgâhta neler var?</h2>
-        <p class="menu-aciklama">Çeşitlerin hepsi vitrinde. İşte bir tadımlık.</p>
+<section class="band pasta" id="pasta">
+  <div class="wrap pasta-in">
+    <div>
+      <span class="kick">Pastalarımız</span>
+      <h2>Hayalinizdeki pasta <em>Instagram'da</em></h2>
+      <p class="lead">Günlük pasta üretimi, doğum günü ve özel gün pastaları, organizasyonlar. Yaptığımız pastaları Instagram'da paylaşıyoruz. Göz atın, beğendiğinizi seçin, siparişinizi WhatsApp'tan ya da Instagram'dan mesajla verin.</p>
+      <div class="hero-cta">
+        <a class="btn b-ig" href="{{ instagram }}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Pastaları Instagram'da gör</a>
+        <a class="btn b-wa" href="https://wa.me/{{ whatsapp }}?text={{ 'Merhaba, pasta siparişi için bilgi almak istiyorum.' | urlencode }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pasta siparişi ver</a>
+      </div>
+    </div>
+    <a class="igc" href="{{ instagram }}" target="_blank" rel="noopener" aria-label="Instagram hesabımızı açın: @{{ instagram_kullanici }}">
+      <div class="igc-top">
+        <span class="igc-av"><img src="{{ url_for('static', filename='img/logo-sm.jpg') }}" alt="" width="64" height="64"></span>
+        <span><b>@{{ instagram_kullanici }}</b><small>Yıldız Unlu Mamülleri · Pastane</small></span>
+      </div>
+      <ul class="igc-bio">
+        <li>🍰 Günlük pasta üretimi</li>
+        <li>🎂 Özel pasta ve organizasyon</li>
+        <li>📍 Pınarbaşı – Mevlana / İzmir</li>
+        <li>📞 Sipariş: DM ve WhatsApp</li>
+      </ul>
+      {% set pasta_kart = menu|selectattr('kod','equalto','tatli')|first %}<div class="igc-grid" aria-hidden="true">{% if pasta_kart and pasta_kart.foto %}<i style="background:url('{{ url_for('static', filename='urunler/' ~ pasta_kart.foto) }}') center/cover"></i>{% else %}<i></i>{% endif %}<i></i><i></i><i></i><i></i><i></i></div>
+      <span class="igc-btn"><svg><use href="#i-ig"/></svg>Takip et ve pastaları gör</span>
+    </a>
+  </div>
+</section>
 
-        <div class="vitrin-grid">
-            {% for k in menu %}
-                <div class="vitrin-kart">
-                    {% if k.foto %}
-                        <img class="vitrin-foto" src="{{ url_for('static', filename='urunler/' ~ k.foto) }}" alt="{{ k.ad }}" loading="lazy">
-                    {% else %}
-                        <span class="vitrin-foto bos">Fotoğraf yakında</span>
-                    {% endif %}
-                    <div class="vitrin-yazi">
-                        <h3>{{ k.ad }}</h3>
-                        <p>{{ k.cumle }}</p>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
+<section class="band night" id="oturma">
+  <div class="wrap sit">
+    <img class="sit-foto" src="{{ url_for('static', filename='img/tabela.jpg') }}" alt="Yıldız Unlu Mamülleri'nin gece ışıklı tabelası" width="1200" height="1600" loading="lazy">
+    <div>
+      <span class="kick">Oturup keyif yapın</span>
+      <h2>Bir çay daha <em>demleyelim</em></h2>
+      <p class="lead">Kahvaltıya, iş arasına ya da gece sohbetine. Sıcak poğaçanızı alın, oturun; çayınız tazelensin.</p>
+      <ul class="feat">
+        <li><b>Serpme kahvaltı</b><span>Uzun, keyifli sofralar</span></li>
+        <li><b>Demli çay</b><span>Günün her saati taze</span></li>
+        <li><b>Paket servis</b><span>Gelin alın, yolda yiyin</span></li>
+        <li><b>Gece de açık</b><span>Mahalle uyurken biz buradayız</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <div class="vitrin-davet">
-            <p>Hepsini saymaya sayfa yetmez.<br><strong>Gelin vitrinin önünde seçin, ya da kapınıza gelsin.</strong></p>
-            <div class="butonlar">
-                <a class="buton" href="#eve-siparis">Sipariş ver</a>
-                <a class="buton cizgili" href="{{ harita }}" target="_blank" rel="noopener">Yol tarifi</a>
-            </div>
-        </div>
-    </main>
-    <section class="eve-siparis" id="eve-siparis">
-        <h2>Kapınıza gelsin</h2>
-        <p>Yıldız'ın lezzetlerini evinize de sipariş edebilirsiniz.</p>
-        <div class="siparis-butonlar">
-            <a class="buton" href="{{ yemeksepeti }}" target="_blank" rel="noopener">Yemeksepeti'nden sipariş ver</a>
-            <a class="buton" href="{{ trendyol }}" target="_blank" rel="noopener">Trendyol Go'dan sipariş ver</a>
-        </div>
-        <div class="toplu">
-            <p>Toplu sipariş ya da pasta mı istiyorsunuz? Bize yazın, birlikte ayarlayalım.</p>
-            <a class="buton cizgili" href="https://wa.me/{{ whatsapp }}?text={{ 'Merhaba, toplu sipariş / pasta için bilgi almak istiyorum.' | urlencode }}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
-        </div>
-    </section>
-    <section class="davet">
-        <p class="davet-soz">Gözünüz burada doysun,<br><em>gönlünüz Yıldız'da.</em></p>
-        <p class="davet-adres">Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir</p>
-        <a class="buton" href="{{ harita }}" target="_blank" rel="noopener">Yol tarifi al</a>
-    </section>
-        <section class="sss">
-        <h2>Sık sorulanlar</h2>
+<section class="band" id="siparis">
+  <div class="wrap ord">
+    <div>
+      <span class="kick">Sipariş</span>
+      <h2>Kapınıza <em>gelsin</em></h2>
+      <p class="lead">Günlük siparişlerinizi Yemeksepeti ve Trendyol Go'dan verebilirsiniz. Pasta ve toplu siparişler için bize doğrudan WhatsApp'tan yazın ya da arayın.</p>
+      <div class="apps">
+        <a class="app" href="{{ yemeksepeti }}" target="_blank" rel="noopener"><span class="ic" style="background:#ea004b">YS</span><span><small>Eve sipariş</small><b>Yemeksepeti'nden sipariş ver</b></span><span class="go" aria-hidden="true">→</span></a>
+        <a class="app" href="{{ trendyol }}" target="_blank" rel="noopener"><span class="ic" style="background:#f27a1a">TG</span><span><small>Eve sipariş</small><b>Trendyol Go'dan sipariş ver</b></span><span class="go" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="form">
+      <h3>Pasta ve toplu sipariş</h3>
+      <p class="sub">Doğum günü, toplantı, mevlit, okul… Pasta ya da tepsi siparişi için bize doğrudan yazın veya arayın. Tarihi, kişi sayısını ve isteğinizi konuşup birlikte ayarlayalım.</p>
+      <ul class="tips">
+        <li><b>Yaş pasta</b><span>Kişi sayısı, tarih ve pasta üstü yazı</span></li>
+        <li><b>Poğaça ve börek tepsisi</b><span>Toplantı, okul ve ofis için</span></li>
+        <li><b>Kurabiye</b><span>Misafir ve özel günler için</span></li>
+      </ul>
+      <a class="btn b-ig ig-wide" href="{{ instagram }}" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Önce pasta örneklerine Instagram'da göz atın</a>
+      <div class="ctas">
+        <a class="btn b-wa" href="https://wa.me/{{ whatsapp }}?text={{ 'Merhaba, pasta / toplu sipariş için bilgi almak istiyorum.' | urlencode }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
+        <a class="btn b-k" style="color:var(--y)" href="tel:{{ telefon_arama }}"><svg><use href="#i-ph"/></svg>{{ telefon }}</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <details>
-            <summary>Gerçekten 7 gün 24 saat açık mısınız?</summary>
-            <p>Evet. Haftanın her günü, gece gündüz açığız. Sabahın erken saatinde de gece yarısı da taze ürün bulursunuz.</p>
-        </details>
+<section class="band" style="padding-top:0" id="sss">
+  <div class="wrap">
+    <div class="rate">
+      <div class="big">4,2</div>
+      <div><div class="st" aria-label="5 üzerinden 4,2 yıldız">★★★★☆</div><p>Google'da 200'den fazla müşteri değerlendirmesi. Siz de bir yorum bırakın, mahalleli bizi kolay bulsun.</p></div>
+      <a class="btn b-k" style="color:var(--y)" href="{{ harita }}" target="_blank" rel="noopener">Yorumları gör</a>
+    </div>
+    <div class="faq">
+      <h2 style="text-align:center;margin-bottom:10px">Sık sorulanlar</h2>
+      <details><summary>Gerçekten 7 gün 24 saat açık mısınız?</summary><p>Evet. Haftanın her günü, gece gündüz açığız. Sabahın erken saatinde de gece yarısı da taze ürün bulursunuz.</p></details>
+      <details><summary>Oturup kahvaltı yapabilir miyim?</summary><p>Evet. Dükkânımızda oturma alanımız var. Kahvaltınızı yapabilir, çayınızı içip keyif yapabilirsiniz.</p></details>
+      <details><summary>Pasta ya da toplu sipariş nasıl verebilirim?</summary><p>Pasta örneklerimizi <a href="{{ instagram }}" target="_blank" rel="noopener">Instagram hesabımızda</a> görebilirsiniz. Sipariş için WhatsApp'tan ya da Instagram'dan yazın veya {{ telefon }} numarasını arayın. Ne istediğinizi, kaç kişilik olduğunu ve hangi gün alacağınızı birlikte ayarlayalım.</p></details>
+      <details><summary>Eve teslimat yapıyor musunuz?</summary><p>Evet. Yemeksepeti ve Trendyol Go üzerinden evinize sipariş verebilirsiniz. Linkler bu sayfadaki "Kapınıza gelsin" bölümünde.</p></details>
+      <details><summary>Dükkânınız nerede?</summary><p>Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir. Aşağıdaki "Yol tarifi" butonuyla haritada açabilirsiniz.</p></details>
+    </div>
+  </div>
+</section>
 
-        <details>
-            <summary>Oturup kahvaltı yapabilir miyim?</summary>
-            <p>Evet. Dükkânımızda oturma alanımız var. Kahvaltınızı yapabilir, çayınızı içip keyif yapabilirsiniz.</p>
-        </details>
+<section class="band night" id="iletisim">
+  <div class="wrap contact">
+    <div>
+      <span class="kick">İletişim</span>
+      <h2>Kapımız <em>hep açık</em></h2>
+      <p class="lead">Gece gündüz, bayram seyran. Mevlana'nın ortasında, ışıklı tabelamızı görünce geldiniz demektir.</p>
+      <div class="hero-cta">
+        <a class="btn b-y" href="{{ harita }}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Yol tarifi</a>
+        <a class="btn b-wa" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="cc"><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Adres</small><b>Mevlana Mah. 1722. Sk. No: 25/A, 35050 Bornova / İzmir</b></span></div>
+      <a class="cc" href="tel:{{ telefon_arama }}"><span class="ic"><svg><use href="#i-ph"/></svg></span><span><small>Telefon</small><b>{{ telefon }}</b></span></a>
+      <a class="cc" href="{{ instagram }}" target="_blank" rel="noopener"><span class="ic"><svg><use href="#i-ig"/></svg></span><span><small>Instagram · pastalarımız</small><b>@{{ instagram_kullanici }}</b></span></a>
+      <div class="cc"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><small>Çalışma saatleri</small><b>7 gün 24 saat açık</b></span></div>
+    </div>
+  </div>
+</section>
+</main>
 
-        <details>
-            <summary>Pasta ya da toplu sipariş nasıl verebilirim?</summary>
-            <p>WhatsApp'tan bize yazın. Ne istediğinizi, kaç kişilik olduğunu ve hangi gün alacağınızı birlikte ayarlayalım.</p>
-        </details>
+<footer><div class="wrap"><span>© Yıldız Unlu Mamülleri · Bornova Mevlana</span><span>Gözünüz burada doysun, gönlünüz Yıldız'da.</span></div></footer>
 
-        <details>
-            <summary>Eve teslimat yapıyor musunuz?</summary>
-            <p>Evet. Yemeksepeti ve Trendyol Go üzerinden evinize sipariş verebilirsiniz. Linkler bu sayfadaki "Kapınıza gelsin" bölümünde.</p>
-        </details>
+<div class="mbar">
+  <a class="btn b-y" href="tel:{{ telefon_arama }}"><svg><use href="#i-ph"/></svg>Ara</a>
+  <a class="btn b-wa" href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn b-ol" style="color:#fff" href="{{ harita }}" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Yol</a>
+</div>
 
-        <details>
-            <summary>Dükkânınız nerede?</summary>
-            <p>Mevlana Mah. 1722. Sk. No: 25/A, Bornova / İzmir. Telefonda alttaki "Yol tarifi" butonuyla haritada açabilirsiniz.</p>
-        </details>
-    </section>
-{% endblock %}
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+  var st=$('#stars');
+  for(var i=0;i<40;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=.3+Math.random()*.7;st.appendChild(s)}
+
+  var P={
+    sabah:{t:'Sabah · 06:00–11:00',h:'Kahvaltı vakti',d:'Güne serpme kahvaltıyla ya da sıcak poğaça ve demli çayla başlayın. İşe giderken paket de yapalım.',i:['Serpme kahvaltı','Poğaça','Peynir bombası','Demli çay']},
+    ogle:{t:'Öğle · 11:00–16:00',h:'İzmir usulü öğle arası',d:'Gevrek, kumru ya da simit tost. Yanına bir dilim börek, üstüne bir çay.',i:['İzmir gevreği','İzmir kumrusu','Simit tost','Börek']},
+    aksam:{t:'Akşam · 16:00–22:00',h:'Çay saati ve tatlı',d:'Eve dönerken bir kutu kurabiye ya da bir dilim pasta. Misafir geliyorsa tam zamanı.',i:['Kurabiye','Yaş pasta','Açma','Demli çay']},
+    gece:{t:'Gece · 22:00–06:00',h:'Gece de açığız',d:'Mahalle uyurken bizim fırın yanıyor. Gece acıkanlara sıcak poğaça, boyoz ve çay.',i:['Poğaça','Boyoz','Simit tost','Demli çay']}
+  };
+  function partOf(h){return h>=6&&h<11?'sabah':h>=11&&h<16?'ogle':h>=16&&h<22?'aksam':'gece'}
+  function drawPick(k,isNow){
+    var p=P[k];
+    $$('#parts button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k)});
+    var items=p.i.map(function(n){return '<div class="it"><b>'+n+'</b><span>★</span></div>'}).join('');
+    $('#pick').innerHTML='<span class="tag">'+(isNow?'Şu an önerimiz · ':'')+p.t+'</span><h3>'+p.h+'</h3><p>'+p.d+'</p><div class="combo">'+items+'</div>';
+  }
+  $$('#parts button').forEach(function(b){b.addEventListener('click',function(){drawPick(b.dataset.p,b.dataset.p===partOf(new Date().getHours()))})});
+  var names={sabah:'Günaydın',ogle:'İyi günler',aksam:'İyi akşamlar',gece:'İyi geceler'};
+  var shown=null;
+  function tick(){
+    var d=new Date(),h=d.getHours(),k=partOf(h);
+    $('#clk').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    $('#partName').textContent=names[k]+', şu an';
+    $('#liveTxt').textContent=names[k]+' · Şu an açığız · 7/24';
+    if(shown!==k){shown=k;drawPick(k,true)}
+  }
+  tick();setInterval(tick,20000);
+})();
+</script>
+</body>
+</html>
